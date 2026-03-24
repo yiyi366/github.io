@@ -3,118 +3,138 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CheatChat</title>
+<title>Google</title>
+<link rel="icon" href="https://www.google.com/favicon.ico"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Courier New',monospace;background:#0d0d0f;color:#c8c8d0;height:100vh;overflow:hidden;font-size:13px}
+body{font-family:'Courier New',monospace;background:#0a0a0d;color:#c8c8d0;height:100vh;overflow:hidden;font-size:13px}
 
 /* AUTH */
-.auth-wrap{display:flex;height:100vh;align-items:center;justify-content:center;background:#0d0d0f;padding:2rem}
-.auth-card{background:#13131a;border:0.5px solid #1e1e2e;border-radius:12px;padding:2rem;width:100%;max-width:340px}
-.auth-logo{font-size:22px;font-weight:700;color:#e8e8f0;margin-bottom:2px}.auth-logo span{color:#7c6af7}
-.auth-sub{font-size:10px;color:#3a3a4a;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:1.5rem}
-.fl{font-size:10px;letter-spacing:0.12em;color:#4a4a5a;text-transform:uppercase;margin-bottom:5px;margin-top:12px}.fl:first-of-type{margin-top:0}
-.fi{width:100%;background:#0d0d0f;border:0.5px solid #1e1e2e;border-radius:6px;padding:9px 12px;font-size:13px;font-family:'Courier New',monospace;color:#c8c8d0;outline:none;transition:border-color 0.15s}
-.fi:focus{border-color:#7c6af7}.fi::placeholder{color:#252535}
-.abtn{width:100%;margin-top:14px;padding:10px;border-radius:6px;font-size:12px;font-family:'Courier New',monospace;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border:none;background:#7c6af7;color:#fff;transition:background 0.15s}
-.abtn:hover:not(:disabled){background:#6a58e0}.abtn:disabled{opacity:0.4;cursor:not-allowed}
-.adiv{display:flex;align-items:center;gap:10px;margin:12px 0 0;color:#252535;font-size:10px}
-.adiv::before,.adiv::after{content:'';flex:1;height:0.5px;background:#1e1e2e}
-.aghost{width:100%;padding:9px;border-radius:6px;font-size:11px;font-family:'Courier New',monospace;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;border:0.5px solid #1e1e2e;background:none;color:#5a5a6a;transition:all 0.15s;margin-top:8px}
-.aghost:hover{border-color:#7c6af7;color:#c8c8d0}
-.aerr{font-size:11px;color:#a05050;margin-top:6px;min-height:14px}
+.auth-wrap{display:flex;height:100vh;align-items:center;justify-content:center;background:radial-gradient(ellipse at 60% 40%,#12102a 0%,#0a0a0d 70%);padding:2rem}
+.auth-card{background:#111118;border:1px solid #1e1e2e;border-radius:16px;padding:2.2rem;width:100%;max-width:340px;box-shadow:0 8px 40px rgba(0,0,0,0.5)}
+.auth-logo{font-size:24px;font-weight:700;color:#e8e8f0;margin-bottom:2px;letter-spacing:-0.5px}.auth-logo span{color:#7c6af7}
+.auth-sub{font-size:10px;color:#3a3a4a;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:1.6rem}
+.fl{font-size:10px;letter-spacing:0.12em;color:#4a4a5a;text-transform:uppercase;margin-bottom:5px;margin-top:14px}.fl:first-of-type{margin-top:0}
+.fi{width:100%;background:#0a0a0d;border:1px solid #222232;border-radius:8px;padding:10px 13px;font-size:13px;font-family:'Courier New',monospace;color:#c8c8d0;outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+.fi:focus{border-color:#7c6af7;box-shadow:0 0 0 3px rgba(124,106,247,0.12)}.fi::placeholder{color:#252535}
+.abtn{width:100%;margin-top:16px;padding:11px;border-radius:8px;font-size:12px;font-family:'Courier New',monospace;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border:none;background:linear-gradient(135deg,#7c6af7,#6a58e0);color:#fff;transition:all 0.15s;box-shadow:0 2px 12px rgba(124,106,247,0.3)}
+.abtn:hover:not(:disabled){background:linear-gradient(135deg,#8a78f8,#7c6af7);box-shadow:0 4px 16px rgba(124,106,247,0.4)}.abtn:disabled{opacity:0.4;cursor:not-allowed}
+.adiv{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:#252535;font-size:10px}
+.adiv::before,.adiv::after{content:'';flex:1;height:1px;background:#1a1a28}
+.aghost{width:100%;padding:10px;border-radius:8px;font-size:11px;font-family:'Courier New',monospace;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;border:1px solid #1e1e2e;background:none;color:#5a5a6a;transition:all 0.15s;margin-top:8px}
+.aghost:hover{border-color:#7c6af7;color:#c8c8d0;background:#0f0f18}
+.aerr{font-size:11px;color:#c06060;margin-top:6px;min-height:14px}
 
 /* HOME */
 #homeScreen{display:none;height:100vh;flex-direction:row}
-.home-sb{width:72px;background:#080809;border-right:0.5px solid #1e1e2e;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:8px;overflow-y:auto;flex-shrink:0}
+.home-sb{width:72px;background:#080809;border-right:1px solid #151520;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:8px;overflow-y:auto;flex-shrink:0}
 .home-sb::-webkit-scrollbar{width:0}
-.spill{width:46px;height:46px;border-radius:50%;background:#13131a;border:0.5px solid #1e1e2e;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#c8c8d0;transition:all 0.15s;position:relative;flex-shrink:0;user-select:none;overflow:visible}
-.spill:hover{border-color:#7c6af7}.spill.active{border-color:#7c6af7;background:#1a1528}
+.spill{width:46px;height:46px;border-radius:14px;background:#111118;border:1px solid #1e1e2e;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#c8c8d0;transition:all 0.18s;position:relative;flex-shrink:0;user-select:none;overflow:visible}
+.spill:hover{border-color:#7c6af7;border-radius:18px}.spill.active{border-color:#7c6af7;background:#1a1528;border-radius:18px}
 .spill.add{color:#7c6af7;font-size:20px;border-style:dashed}.spill.add:hover{background:#1a1528}
-.home-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:2rem;background:#0d0d0f}
-.home-logo{font-size:22px;font-weight:700;color:#e8e8f0}.home-logo span{color:#7c6af7}
-.ubar{display:flex;align-items:center;gap:8px;padding:7px 11px;background:#13131a;border:0.5px solid #1e1e2e;border-radius:8px;width:100%;max-width:280px}
-.ubar-av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0}
+.home-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:2rem;background:#0a0a0d}
+.home-logo{font-size:24px;font-weight:700;color:#e8e8f0;letter-spacing:-0.5px}.home-logo span{color:#7c6af7}
+.ubar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#111118;border:1px solid #1e1e2e;border-radius:10px;width:100%;max-width:280px}
+.ubar-av{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0}
 .ubar-n{font-size:11px;color:#c8c8d0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ubar-lo{background:none;border:none;color:#3a3a4a;cursor:pointer;font-size:10px;font-family:'Courier New',monospace;text-transform:uppercase}
-.ubar-lo:hover{color:#a05050}
-.slist{width:100%;max-width:280px;display:flex;flex-direction:column;gap:6px}
-.srow{display:flex;align-items:center;gap:8px;padding:8px 11px;background:#13131a;border:0.5px solid #1e1e2e;border-radius:7px;cursor:pointer;transition:border-color 0.12s}
-.srow:hover{border-color:#7c6af7}
-.srow-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0}
+.ubar-lo{background:none;border:none;color:#3a3a4a;cursor:pointer;font-size:10px;font-family:'Courier New',monospace;text-transform:uppercase;transition:color 0.15s}
+.ubar-lo:hover{color:#c06060}
+.slist{width:100%;max-width:280px;display:flex;flex-direction:column;gap:5px}
+.srow{display:flex;align-items:center;gap:9px;padding:9px 12px;background:#111118;border:1px solid #1a1a28;border-radius:10px;cursor:pointer;transition:all 0.15s;position:relative}
+.srow:hover{border-color:#7c6af7;background:#141420}
+.srow-leave{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:#3a2a2a;font-size:11px;font-family:'Courier New',monospace;cursor:pointer;padding:3px 6px;border-radius:4px;opacity:0;transition:all 0.15s;pointer-events:none}
+.srow:hover .srow-leave{opacity:1;pointer-events:auto;color:#905050}.srow-leave:hover{background:#1a0808;color:#e07070!important}
+.srow-av{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
 .no-srv{font-size:11px;color:#3a3a4a}
-.hbtn{padding:9px 14px;border-radius:7px;font-size:11px;font-family:'Courier New',monospace;letter-spacing:0.05em;cursor:pointer;border:0.5px solid #1e1e2e;background:#13131a;color:#c8c8d0;transition:all 0.15s;text-transform:uppercase;text-align:center;width:100%;max-width:280px}
-.hbtn:hover{background:#1e1e2e;border-color:#7c6af7}.hbtn.prim{background:#7c6af7;border-color:#7c6af7;color:#fff}.hbtn.prim:hover{background:#6a58e0}
+.hbtn{padding:10px 14px;border-radius:9px;font-size:11px;font-family:'Courier New',monospace;letter-spacing:0.05em;cursor:pointer;border:1px solid #1e1e2e;background:#111118;color:#c8c8d0;transition:all 0.15s;text-transform:uppercase;text-align:center;width:100%;max-width:280px}
+.hbtn:hover{background:#1a1a28;border-color:#7c6af7}.hbtn.prim{background:linear-gradient(135deg,#7c6af7,#6a58e0);border-color:transparent;color:#fff;box-shadow:0 2px 12px rgba(124,106,247,0.3)}.hbtn.prim:hover{box-shadow:0 4px 18px rgba(124,106,247,0.4)}
 
 /* APP */
 #app{display:none;height:100vh;flex-direction:row}
-.srv-strip{width:72px;background:#080809;border-right:0.5px solid #1e1e2e;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:8px;overflow-y:auto;flex-shrink:0}
+.srv-strip{width:72px;background:#080809;border-right:1px solid #151520;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:8px;overflow-y:auto;flex-shrink:0}
 .srv-strip::-webkit-scrollbar{width:0}
-.sidebar{width:210px;background:#0d0d0f;border-right:0.5px solid #1e1e2e;display:flex;flex-direction:column;flex-shrink:0}
-.sh{padding:11px 14px;border-bottom:0.5px solid #1e1e2e}
-.sh-name{font-size:13px;font-weight:700;color:#e8e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-acts{display:flex;gap:8px;margin-top:3px}
+.sidebar{width:220px;background:#0d0d12;border-right:1px solid #151520;display:flex;flex-direction:column;flex-shrink:0}
+.sh{padding:13px 15px;border-bottom:1px solid #151520;background:#0d0d12}
+.sh-name{font-size:13px;font-weight:700;color:#e8e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.2px}
+.sh-acts{display:flex;gap:10px;margin-top:4px}
 .sh-act{font-size:10px;color:#4a4a5a;cursor:pointer;letter-spacing:0.05em;transition:color 0.12s}.sh-act:hover{color:#7c6af7}
-.sb-body{flex:1;overflow-y:auto;padding-bottom:8px}.sb-body::-webkit-scrollbar{width:2px}.sb-body::-webkit-scrollbar-thumb{background:#1e1e2e}
-.sec{padding:9px 14px 4px;font-size:10px;letter-spacing:0.14em;color:#3a3a4a;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between}
+.sb-body{flex:1;overflow-y:auto;padding-bottom:10px}.sb-body::-webkit-scrollbar{width:2px}.sb-body::-webkit-scrollbar-thumb{background:#1e1e2e;border-radius:2px}
+.sec{padding:10px 15px 4px;font-size:9px;letter-spacing:0.16em;color:#3a3a4a;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between}
 .sec-add{background:none;border:none;color:#3a3a4a;cursor:pointer;font-size:16px;line-height:1;font-family:monospace;transition:color 0.12s}.sec-add:hover{color:#7c6af7}
-.ch{display:flex;align-items:center;gap:7px;padding:5px 8px 5px 14px;cursor:pointer;color:#4a4a5a;font-size:12px;transition:all 0.12s;border-radius:4px;margin:1px 6px;user-select:none}
-.ch:hover{background:#13131a;color:#c8c8d0}.ch.active{background:#1a1528;color:#d8d0f8}
+.ch{display:flex;align-items:center;gap:7px;padding:6px 9px 6px 15px;cursor:pointer;color:#4a4a5a;font-size:12px;transition:all 0.12s;border-radius:6px;margin:1px 7px;user-select:none}
+.ch:hover{background:#141420;color:#c8c8d0}.ch.active{background:#1a1528;color:#d8d0f8}
 .ch-icon{font-size:12px;flex-shrink:0;width:16px;text-align:center;color:#3a3a4a}.ch.active .ch-icon{color:#7c6af7}
 .ch-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ch-badge{background:#7c6af7;color:#fff;font-size:9px;padding:1px 5px;border-radius:8px;min-width:16px;text-align:center;flex-shrink:0}
 .ch-bot-dot{width:5px;height:5px;border-radius:50%;background:#3a9a6a;flex-shrink:0;margin-left:auto}
-.vc-sub{padding:2px 14px 4px 36px}
+.ch-lock{font-size:9px;color:#4a4a5a;flex-shrink:0;margin-left:auto;opacity:0.6}
+.vc-sub{padding:2px 15px 4px 37px}
 .vc-user{display:flex;align-items:center;gap:5px;padding:2px 0;font-size:10px;color:#3a3a4a}
-.vc-uav{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:#fff;flex-shrink:0}
+.vc-uav{width:16px;height:16px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:#fff;flex-shrink:0}
 .vc-live{display:flex;align-items:center;gap:3px;font-size:9px;color:#3a7a3a;margin-left:auto;flex-shrink:0}
 .vc-dot{width:4px;height:4px;border-radius:50%;background:#3a7a3a}
-.sb-footer{padding:8px 10px;border-top:0.5px solid #1e1e2e;display:flex;align-items:center;gap:6px;flex-shrink:0}
-.me-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;position:relative;cursor:default}
+.sb-footer{padding:9px 11px;border-top:1px solid #151520;display:flex;align-items:center;gap:7px;flex-shrink:0;background:#0d0d12}
+.me-av{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;position:relative;cursor:default}
 .me-name{font-size:11px;color:#c8c8d0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.role-badge{font-size:9px;padding:1px 5px;border-radius:3px;letter-spacing:0.05em;font-weight:700;flex-shrink:0}
-.rb-owner{background:#2a1a3a;color:#b090f0;border:0.5px solid #4a2a7a}
-.rb-admin{background:#1a2a3a;color:#70a0f0;border:0.5px solid #2a4a7a}
-.rb-op{background:#1a3a2a;color:#70c090;border:0.5px solid #2a6a4a}
-.rb-member{background:#1e1e2e;color:#5a5a6a;border:0.5px solid #2a2a3a}
-.icon-btn{background:none;border:none;color:#4a4a5a;cursor:pointer;font-size:13px;padding:2px;border-radius:3px;font-family:monospace;flex-shrink:0;transition:color 0.12s}.icon-btn:hover{color:#a05050}
+.role-badge{font-size:9px;padding:1px 5px;border-radius:4px;letter-spacing:0.05em;font-weight:700;flex-shrink:0}
+.rb-owner{background:#2a1a3a;color:#b090f0;border:1px solid #4a2a7a}
+.rb-admin{background:#1a2a3a;color:#70a0f0;border:1px solid #2a4a7a}
+.rb-op{background:#1a3a2a;color:#70c090;border:1px solid #2a6a4a}
+.rb-member{background:#1a1a28;color:#5a5a6a;border:1px solid #252535}
+.icon-btn{background:none;border:none;color:#4a4a5a;cursor:pointer;font-size:13px;padding:3px;border-radius:4px;font-family:monospace;flex-shrink:0;transition:color 0.12s}.icon-btn:hover{color:#c06060}
 
 /* MAIN */
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#0d0d0f;min-width:0}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#0a0a0d;min-width:0}
 .welcome-view{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a2a3a;gap:10px}
-.welcome-icon{font-size:30px}.welcome-sub{font-size:11px;letter-spacing:0.06em}
-.view-hdr{padding:10px 16px;border-bottom:0.5px solid #1e1e2e;font-size:11px;color:#4a4a5a;letter-spacing:0.08em;text-transform:uppercase;flex-shrink:0;display:flex;align-items:center;gap:6px}
+.welcome-icon{font-size:32px}.welcome-sub{font-size:11px;letter-spacing:0.06em}
+.view-hdr{padding:11px 18px;border-bottom:1px solid #151520;font-size:11px;color:#5a5a6a;letter-spacing:0.08em;text-transform:uppercase;flex-shrink:0;display:flex;align-items:center;gap:7px;background:#0d0d12}
 .vh-icon{color:#7c6af7;font-size:12px}
 
 /* TEXT CHAT */
 .text-view{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.msgs{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.msgs{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:4px;scroll-behavior:smooth}
 .msgs::-webkit-scrollbar{width:3px}.msgs::-webkit-scrollbar-thumb{background:#1e1e2e;border-radius:2px}
-@keyframes mIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sIn{from{opacity:0}to{opacity:1}}
-.tmsg{display:flex;gap:9px;align-items:flex-start;animation:mIn 0.2s cubic-bezier(.22,.68,0,1.2) both}
-.tmsg-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px;position:relative;cursor:pointer}
+.tmsg-av{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px;position:relative;cursor:pointer}
 .tmsg-av:hover .ctx{display:block}
-.ctx{display:none;position:absolute;top:0;left:32px;background:#13131a;border:0.5px solid #252535;border-radius:6px;z-index:50;min-width:150px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.6)}
-.ctx-i{padding:7px 11px;font-size:11px;color:#c8c8d0;cursor:pointer;white-space:nowrap;transition:background 0.1s}
-.ctx-i:hover{background:#1e1e2e}.ctx-i.red{color:#e07070}.ctx-i.red:hover{background:#2a1515}
-.ctx-sep{height:0.5px;background:#1e1e2e}
+.ctx{display:none;position:absolute;top:0;left:36px;background:#111118;border:1px solid #222232;border-radius:8px;z-index:50;min-width:155px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,0.7)}
+.ctx-i{padding:8px 13px;font-size:11px;color:#c8c8d0;cursor:pointer;white-space:nowrap;transition:background 0.1s}
+.ctx-i:hover{background:#1a1a28}.ctx-i.red{color:#e07070}.ctx-i.red:hover{background:#2a1515}
+.ctx-sep{height:1px;background:#1a1a28}
 .tmsg-body{flex:1;min-width:0}
-.tmsg-meta{display:flex;align-items:baseline;gap:6px;margin-bottom:1px}
+.tmsg-meta{display:flex;align-items:baseline;gap:7px;margin-bottom:2px}
 .tmsg-name{font-size:11px;font-weight:700;letter-spacing:0.04em}
-.tn-me{color:#7c6af7}.tn-them{color:#c8c8d0}.tn-bot{color:#3a9a6a}
+.tn-me{color:#7c6af7}.tn-them{color:#d8d8e8}.tn-bot{color:#3a9a6a}
 .tmsg-role{font-size:9px;padding:1px 4px;border-radius:3px;font-weight:700}
-.tmsg-time{font-size:10px;color:#252535}
-.tmsg-text{font-size:12px;color:#b0b0b8;line-height:1.6;word-break:break-word}
-.tmsg-text.bot-txt{color:#c8e8d0}
-.sysmsg{font-size:10px;color:#252535;text-align:center;letter-spacing:0.05em;padding:4px 0;animation:sIn 0.25s ease both}
-.input-wrap{padding:10px 12px;border-top:0.5px solid #1e1e2e;flex-shrink:0;display:flex;gap:6px}
-.tinput{flex:1;padding:8px 12px;background:#13131a;border:0.5px solid #1e1e2e;border-radius:6px;font-size:12px;font-family:'Courier New',monospace;color:#c8c8d0;outline:none;transition:border-color 0.15s}
-.tinput:focus{border-color:#7c6af7}.tinput::placeholder{color:#252535}
-.tsend{width:30px;height:30px;border-radius:5px;border:none;background:#7c6af7;color:#fff;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.12s}
-.tsend:hover{background:#6a58e0}.tsend:active{transform:scale(0.92)}
-.restrict-bar{background:#1a1510;border-top:0.5px solid #3a2a1a;padding:8px 16px;font-size:11px;color:#8a6a3a;text-align:center;flex-shrink:0}
-.bot-typing{display:flex;align-items:center;gap:8px;padding:3px 0}
+.tmsg-time{font-size:10px;color:#2a2a3a}
+.tmsg-text{font-size:12px;color:#a8a8b8;line-height:1.65;word-break:break-word}
+.tmsg-text.bot-txt{color:#b8e8cc}
+.tmsg-text a{color:#7c6af7;text-decoration:none}.tmsg-text a:hover{text-decoration:underline}
+.tmsg-img{max-width:320px;max-height:260px;border-radius:8px;margin-top:6px;display:block;cursor:pointer;border:1px solid #1a1a28;transition:opacity 0.15s}.tmsg-img:hover{opacity:0.85}
+.tmsg{display:flex;gap:10px;align-items:flex-start;animation:mIn 0.18s cubic-bezier(.22,.68,0,1.2) both;position:relative;padding:4px 6px;border-radius:8px;transition:background 0.1s}
+.tmsg:hover{background:#0f0f18}
+.tmsg.mentioned{background:rgba(124,106,247,0.07);border-left:2px solid #7c6af7;padding-left:4px}
+.tmsg.mentioned:hover{background:rgba(124,106,247,0.12)}
+.mention{background:rgba(124,106,247,0.18);color:#b8acff;border-radius:3px;padding:0 3px;font-weight:700}
+.mention.me{background:rgba(124,106,247,0.3);color:#d8d0ff}
+.tmsg:hover .msg-del{opacity:1}
+.msg-del{position:absolute;top:4px;right:6px;background:none;border:none;color:#5a2a2a;cursor:pointer;font-size:11px;font-family:'Courier New',monospace;opacity:0;transition:opacity 0.15s;padding:2px 6px;border-radius:4px}.msg-del:hover{color:#e07070;background:#1a0808}
+.tmsg-link-embed{margin-top:6px;background:#111118;border:1px solid #1a1a28;border-left:2px solid #7c6af7;border-radius:6px;padding:7px 11px;max-width:320px}
+.tle-url{font-size:10px;color:#7c6af7;word-break:break-all;text-decoration:none}.tle-url:hover{text-decoration:underline}
+.timg-btn{width:32px;height:32px;border-radius:7px;border:1px solid #1e1e2e;background:#111118;color:#7c6af7;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.12s;line-height:1}.timg-btn:hover{border-color:#7c6af7;background:#1a1528}
+/* Lightbox */
+#imgLightbox{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:500;cursor:pointer}
+#imgLightbox.show{display:flex}
+#imgLightbox img{max-width:90vw;max-height:90vh;border-radius:10px;box-shadow:0 12px 50px rgba(0,0,0,0.8)}
+.sysmsg{font-size:10px;color:#2a2a3a;text-align:center;letter-spacing:0.05em;padding:6px 0;animation:sIn 0.25s ease both}
+.input-wrap{padding:11px 14px;border-top:1px solid #151520;flex-shrink:0;display:flex;gap:7px;background:#0d0d12}
+.tinput{flex:1;padding:9px 14px;background:#111118;border:1px solid #1e1e2e;border-radius:9px;font-size:12px;font-family:'Courier New',monospace;color:#c8c8d0;outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+.tinput:focus{border-color:#7c6af7;box-shadow:0 0 0 3px rgba(124,106,247,0.1)}.tinput::placeholder{color:#252535}
+.tsend{width:32px;height:32px;border-radius:8px;border:none;background:linear-gradient(135deg,#7c6af7,#6a58e0);color:#fff;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.12s;box-shadow:0 2px 8px rgba(124,106,247,0.3)}
+.tsend:hover{box-shadow:0 4px 14px rgba(124,106,247,0.4)}.tsend:active{transform:scale(0.92)}
+.restrict-bar{background:#12100a;border-top:1px solid #2a200a;padding:9px 18px;font-size:11px;color:#8a6a3a;text-align:center;flex-shrink:0}
+.bot-typing{display:flex;align-items:center;gap:8px;padding:4px 0}
 .bdots{display:flex;gap:3px}.bd{width:5px;height:5px;border-radius:50%;background:#3a7a5a}
 @keyframes dp{0%,60%,100%{opacity:0.3;transform:scale(0.8)}30%{opacity:1;transform:scale(1)}}
 .bd{animation:dp 1.2s ease-in-out infinite}.bd:nth-child(2){animation-delay:.2s}.bd:nth-child(3){animation-delay:.4s}
@@ -124,91 +144,105 @@ body{font-family:'Courier New',monospace;background:#0d0d0f;color:#c8c8d0;height
 .voice-view{flex:1;display:flex;flex-direction:column;overflow:hidden}
 .vc-lobby{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:2rem}
 .vc-lobby-icon{font-size:28px;color:#252535}
-.vc-lobby-name{font-size:14px;font-weight:700;color:#c8c8d0}
+.vc-lobby-name{font-size:15px;font-weight:700;color:#c8c8d0;letter-spacing:-0.3px}
 .vc-lobby-sub{font-size:11px;color:#3a3a4a;letter-spacing:0.04em}
 .vc-lobby-mems{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:280px;min-height:42px;align-items:center}
-.vc-lm-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;position:relative;cursor:default}
-.join-vc-btn{padding:10px 26px;border-radius:7px;border:none;background:#7c6af7;color:#fff;font-size:12px;font-family:'Courier New',monospace;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.12s;margin-top:4px}
-.join-vc-btn:hover{background:#6a58e0}.join-vc-btn:active{transform:scale(0.96)}
-.vgrid{flex:1;display:grid;padding:10px;gap:8px;overflow:hidden;align-content:center;justify-items:center}
-.vtile{background:#13131a;border-radius:8px;overflow:hidden;position:relative;width:100%;aspect-ratio:16/9;border:0.5px solid #1e1e2e}
-.vtile video{width:100%;height:100%;object-fit:cover;display:block}
-.tile-av{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#13131a}
-.av-c{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff}
-.tlabel{position:absolute;bottom:6px;left:8px;font-size:10px;color:#c8c8d0;background:rgba(13,13,15,0.75);padding:2px 7px;border-radius:3px;letter-spacing:0.05em}
-.vcbar{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;background:#13131a;border-top:0.5px solid #1e1e2e;flex-shrink:0}
-.cbtn{width:40px;height:40px;border-radius:50%;border:0.5px solid #1e1e2e;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;background:#0d0d0f;color:#c8c8d0;font-size:14px;font-family:monospace}
-.cbtn:hover{border-color:#7c6af7}.cbtn.off{background:#1e1e2e;border-color:#3a3a4a;color:#5a5a6a}
-.cbtn.endc{background:#2a1515;border-color:#a05050;color:#e07070;width:44px;height:44px}.cbtn.endc:hover{background:#3a1515}
+.vc-lm-av{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;position:relative;cursor:default}
+.join-vc-btn{padding:11px 28px;border-radius:9px;border:none;background:linear-gradient(135deg,#7c6af7,#6a58e0);color:#fff;font-size:12px;font-family:'Courier New',monospace;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.12s;margin-top:4px;box-shadow:0 2px 12px rgba(124,106,247,0.3)}
+.join-vc-btn:hover{box-shadow:0 4px 18px rgba(124,106,247,0.4)}.join-vc-btn:active{transform:scale(0.96)}
+.vgrid{flex:1;display:grid;padding:0;gap:4px;overflow:hidden;align-items:stretch;justify-items:stretch}
+.vtile{background:#111118;border-radius:0;overflow:hidden;position:relative;width:100%;height:100%;border:none;border-right:1px solid #1a1a28}
+.vtile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile-av{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#111118}
+.av-c{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff}
+.tlabel{position:absolute;bottom:7px;left:9px;font-size:10px;color:#c8c8d0;background:rgba(10,10,13,0.8);padding:2px 8px;border-radius:4px;letter-spacing:0.05em}
+.vcbar{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;background:#0d0d12;border-top:1px solid #151520;flex-shrink:0}
+.cbtn{width:42px;height:42px;border-radius:50%;border:1px solid #1e1e2e;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;background:#0a0a0d;color:#c8c8d0;font-size:14px;font-family:monospace}
+.cbtn:hover{border-color:#7c6af7}.cbtn.off{background:#1a1a28;border-color:#3a3a4a;color:#5a5a6a}
+.cbtn.endc{background:#2a1515;border-color:#a05050;color:#e07070;width:46px;height:46px}.cbtn.endc:hover{background:#3a1515}
+.vtile{transition:box-shadow 0.15s,border-color 0.15s}
+.vtile.speaking{box-shadow:inset 0 0 0 3px #23a55a,0 0 0 3px #23a55a;border-color:#23a55a}
+.vtile.speaking .tlabel{color:#fff;background:rgba(35,165,90,0.85)}
+.vtile.speaking .av-c{box-shadow:0 0 0 3px #23a55a}
+.vtile{cursor:pointer}
+.vtile:fullscreen,.vtile:-webkit-full-screen,.vtile:-moz-full-screen{border-radius:0;width:100vw;height:100vh;aspect-ratio:unset}
+.vtile:fullscreen video,.vtile:-webkit-full-screen video,.vtile:-moz-full-screen video{width:100%;height:100%;object-fit:contain;background:#000}
+.vtile:fullscreen .tlabel,.vtile:-webkit-full-screen .tlabel{font-size:14px;padding:4px 14px;bottom:14px;left:14px}
+.vtile:fullscreen .tile-av,.vtile:-webkit-full-screen .tile-av{background:#0a0a0d}
+#fsHint{position:absolute;top:7px;right:9px;font-size:9px;color:rgba(200,200,208,0.4);pointer-events:none;letter-spacing:0.05em}
 
 /* BANNED */
-.banned-view{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:2rem}
-.banned-icon{font-size:28px;color:#5a2a2a}.banned-title{font-size:13px;color:#e07070;font-weight:700}
-.banned-sub{font-size:11px;color:#5a3a3a;max-width:200px;line-height:1.5}
+.banned-view{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:2rem}
+.banned-icon{font-size:30px;color:#5a2a2a}.banned-title{font-size:14px;color:#e07070;font-weight:700}
+.banned-sub{font-size:11px;color:#5a3a3a;max-width:200px;line-height:1.6}
 
 /* TOOLTIP */
-.tip{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:#111118;border:0.5px solid #2a2a4a;border-radius:5px;padding:4px 10px;font-size:11px;color:#e8e8f0;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:999}
+.tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#111118;border:1px solid #2a2a4a;border-radius:6px;padding:5px 11px;font-size:11px;color:#e8e8f0;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:999}
 .tip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top-color:#2a2a4a}
 .has-tip{position:relative;cursor:default}.has-tip:hover>.tip{opacity:1}
 
 /* MODALS */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.65);display:none;align-items:center;justify-content:center;z-index:100}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:100}
 .modal-bg.show{display:flex}
-.modal{background:#13131a;border:0.5px solid #1e1e2e;border-radius:10px;padding:1.5rem;width:320px;max-height:88vh;overflow-y:auto}
-.modal-title{font-size:13px;font-weight:700;color:#e8e8f0;margin-bottom:4px}
-.modal-sub{font-size:11px;color:#4a4a5a;margin-bottom:1.2rem;line-height:1.5}
-.mi{width:100%;background:#0d0d0f;border:0.5px solid #1e1e2e;border-radius:6px;padding:8px 12px;font-size:13px;font-family:'Courier New',monospace;color:#c8c8d0;outline:none;margin-bottom:10px;transition:border-color 0.15s}
-.mi:focus{border-color:#7c6af7}.mi::placeholder{color:#252535}
+.modal{background:#111118;border:1px solid #1e1e2e;border-radius:14px;padding:1.6rem;width:330px;max-height:88vh;overflow-y:auto;box-shadow:0 12px 50px rgba(0,0,0,0.6)}
+.modal-title{font-size:14px;font-weight:700;color:#e8e8f0;margin-bottom:4px;letter-spacing:-0.2px}
+.modal-sub{font-size:11px;color:#4a4a5a;margin-bottom:1.3rem;line-height:1.6}
+.mi{width:100%;background:#0a0a0d;border:1px solid #1e1e2e;border-radius:8px;padding:9px 13px;font-size:13px;font-family:'Courier New',monospace;color:#c8c8d0;outline:none;margin-bottom:10px;transition:border-color 0.15s,box-shadow 0.15s}
+.mi:focus{border-color:#7c6af7;box-shadow:0 0 0 3px rgba(124,106,247,0.1)}.mi::placeholder{color:#252535}
 .mtype-row{display:flex;gap:6px;margin-bottom:12px}
-.mt-btn{flex:1;padding:8px;border-radius:6px;border:0.5px solid #1e1e2e;background:#0d0d0f;color:#5a5a6a;cursor:pointer;font-size:11px;font-family:'Courier New',monospace;text-align:center;transition:all 0.1s}
+.mt-btn{flex:1;padding:9px;border-radius:8px;border:1px solid #1e1e2e;background:#0a0a0d;color:#5a5a6a;cursor:pointer;font-size:11px;font-family:'Courier New',monospace;text-align:center;transition:all 0.12s}
 .mt-btn.sel{border-color:#7c6af7;color:#d8d0f8;background:#1a1528}
-.mrow{display:flex;gap:6px;margin-top:3px}
-.m-cancel{flex:1;padding:9px;border-radius:6px;border:0.5px solid #1e1e2e;background:none;color:#5a5a6a;cursor:pointer;font-size:11px;font-family:'Courier New',monospace;text-transform:uppercase}.m-cancel:hover{color:#c8c8d0}
-.m-ok{flex:1;padding:9px;border-radius:6px;border:none;background:#7c6af7;color:#fff;cursor:pointer;font-size:11px;font-family:'Courier New',monospace;text-transform:uppercase}.m-ok:hover{background:#6a58e0}
-.m-danger{flex:1;padding:9px;border-radius:6px;border:none;background:#3a1515;color:#e07070;cursor:pointer;font-size:11px;font-family:'Courier New',monospace;text-transform:uppercase}.m-danger:hover{background:#4a1515}
-.invite-box{background:#0d0d0f;border:0.5px solid #1e1e2e;border-radius:6px;padding:10px 14px;font-family:'Courier New',monospace;font-size:15px;color:#7c6af7;letter-spacing:0.15em;text-align:center;cursor:pointer;user-select:all;margin-bottom:8px}
+.mrow{display:flex;gap:6px;margin-top:4px}
+.m-cancel{flex:1;padding:10px;border-radius:8px;border:1px solid #1e1e2e;background:none;color:#5a5a6a;cursor:pointer;font-size:11px;font-family:'Courier New',monospace;text-transform:uppercase;transition:all 0.12s}.m-cancel:hover{color:#c8c8d0;border-color:#3a3a4a}
+.m-ok{flex:1;padding:10px;border-radius:8px;border:none;background:linear-gradient(135deg,#7c6af7,#6a58e0);color:#fff;cursor:pointer;font-size:11px;font-family:'Courier New',monospace;text-transform:uppercase;transition:all 0.12s;box-shadow:0 2px 10px rgba(124,106,247,0.3)}.m-ok:hover{box-shadow:0 4px 16px rgba(124,106,247,0.4)}
+.m-danger{flex:1;padding:10px;border-radius:8px;border:none;background:#2a1010;color:#e07070;cursor:pointer;font-size:11px;font-family:'Courier New',monospace;text-transform:uppercase;transition:all 0.12s}.m-danger:hover{background:#3a1515}
+.invite-box{background:#0a0a0d;border:1px solid #1e1e2e;border-radius:8px;padding:11px 15px;font-family:'Courier New',monospace;font-size:15px;color:#7c6af7;letter-spacing:0.15em;text-align:center;cursor:pointer;user-select:all;margin-bottom:8px}
 .invite-box:hover{border-color:#7c6af7}
-.merr{font-size:11px;color:#a05050;margin-top:5px;min-height:14px}
+.merr{font-size:11px;color:#c06060;margin-top:5px;min-height:14px}
 
-/* Bot */
-.bot-section{background:#0d1a0f;border:0.5px solid #1a3a1a;border-radius:8px;padding:12px;margin-bottom:10px}
-.bot-sec-title{font-size:10px;font-weight:700;color:#3a9a6a;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.bot-dot{width:6px;height:6px;border-radius:50%;background:#3a9a6a;flex-shrink:0}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-.bot-dot.on{animation:pulse 2s ease-in-out infinite}
-.bi{width:100%;background:#080d08;border:0.5px solid #1a3a1a;border-radius:5px;padding:7px 10px;font-size:12px;font-family:'Courier New',monospace;color:#c8e8c0;outline:none;margin-bottom:8px}
-.bi:focus{border-color:#3a9a6a}.bi::placeholder{color:#1a3a1a}
-.bta{width:100%;background:#080d08;border:0.5px solid #1a3a1a;border-radius:5px;padding:7px 10px;font-size:11px;font-family:'Courier New',monospace;color:#c8e8c0;outline:none;margin-bottom:8px;resize:vertical;min-height:55px}
-.bta:focus{border-color:#3a9a6a}.bta::placeholder{color:#1a3a1a}
-.btoggle{display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:8px;user-select:none}
-.btoggle-track{width:28px;height:15px;border-radius:8px;background:#1a3a1a;position:relative;transition:background 0.2s;flex-shrink:0}
-.btoggle-track.on{background:#3a9a6a}
-.btoggle-thumb{width:11px;height:11px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:transform 0.2s}
-.btoggle-track.on .btoggle-thumb{transform:translateX(13px)}
-.btoggle-lbl{font-size:11px;color:#5a8a5a}
-.bkey{width:100%;background:#080d08;border:0.5px solid #1a3a1a;border-radius:5px;padding:7px 10px;font-size:11px;font-family:'Courier New',monospace;color:#c8e8c0;outline:none;margin-bottom:4px}
-.bkey:focus{border-color:#3a9a6a}.bkey::placeholder{color:#1a3a1a}
-.bkey-note{font-size:10px;color:#2a5a2a;line-height:1.5}
+/* Private channel toggle */
+.priv-toggle-row{display:flex;align-items:center;gap:9px;margin-bottom:12px;cursor:pointer;user-select:none}
+.priv-track{width:30px;height:16px;border-radius:8px;background:#1e1e2e;position:relative;transition:background 0.2s;flex-shrink:0}
+.priv-track.on{background:#7c6af7}
+.priv-thumb{width:12px;height:12px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:transform 0.2s}
+.priv-track.on .priv-thumb{transform:translateX(14px)}
+.priv-lbl{font-size:11px;color:#5a5a6a}
+.priv-note{font-size:10px;color:#3a3a4a;line-height:1.5;margin-bottom:10px}
 
 /* Mod */
-.member-row{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:0.5px solid #1a1a28}
+.member-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #141420}
 .member-row:last-child{border-bottom:none}
-.mav{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;flex-shrink:0}
+.mav{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;flex-shrink:0}
 .minfo{flex:1;min-width:0}
 .mname{font-size:11px;color:#c8c8d0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mrole{font-size:9px;letter-spacing:0.05em}
 .macts{display:flex;gap:3px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;max-width:140px}
-.sm-btn{padding:2px 5px;border-radius:4px;border:0.5px solid #252535;background:none;color:#5a5a6a;cursor:pointer;font-size:9px;font-family:'Courier New',monospace;white-space:nowrap;transition:all 0.1s}
+.sm-btn{padding:2px 6px;border-radius:4px;border:1px solid #222232;background:none;color:#5a5a6a;cursor:pointer;font-size:9px;font-family:'Courier New',monospace;white-space:nowrap;transition:all 0.1s}
 .sm-btn:hover{border-color:#7c6af7;color:#c8c8d0}
 .sm-btn.red{border-color:#3a1515;color:#905050}.sm-btn.red:hover{background:#2a1515;color:#e07070;border-color:#a05050}
 
-.toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#13131a;color:#7c6af7;font-size:11px;font-family:'Courier New',monospace;letter-spacing:0.08em;padding:5px 14px;border-radius:20px;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:300;border:0.5px solid #7c6af7}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111118;color:#7c6af7;font-size:11px;font-family:'Courier New',monospace;letter-spacing:0.08em;padding:6px 16px;border-radius:20px;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:300;border:1px solid #7c6af7;box-shadow:0 4px 20px rgba(124,106,247,0.2)}
 .toast.show{opacity:1}
 
 /* Status bar */
-.status-bar{padding:4px 16px;background:#0d0d0f;border-top:0.5px solid #1e1e2e;font-size:10px;color:#2a2a3a;letter-spacing:0.06em;flex-shrink:0;display:flex;gap:8px;align-items:center}
+.status-bar{padding:5px 18px;background:#0d0d12;border-top:1px solid #151520;font-size:10px;color:#2a2a3a;letter-spacing:0.06em;flex-shrink:0;display:flex;gap:8px;align-items:center}
 .status-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
 .status-dot.green{background:#3a7a3a}.status-dot.amber{background:#7a6a1a}.status-dot.red{background:#7a2a2a}
+
+/* Online users panel */
+.online-row{display:flex;align-items:center;gap:8px;padding:4px 15px;transition:background 0.1s}
+.online-row:hover{background:#141420}
+.online-av{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;flex-shrink:0;position:relative}
+.online-pulse{position:absolute;bottom:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#3a9a6a;border:2px solid #0d0d12}
+.online-name{font-size:11px;color:#8888a0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.online-name.is-me{color:#c8c8d0}
+
+/* Drag-drop overlay */
+.drop-overlay{position:absolute;inset:0;background:rgba(124,106,247,0.13);border:2px dashed #7c6af7;border-radius:10px;display:none;align-items:center;justify-content:center;z-index:80;pointer-events:none;flex-direction:column;gap:8px}
+.drop-overlay.active{display:flex}
+.drop-overlay-icon{font-size:28px;color:#7c6af7}
+.drop-overlay-lbl{font-size:12px;color:#b8acff;letter-spacing:0.06em}
+.text-view{position:relative}
 </style>
 </head>
 <body>
@@ -253,6 +287,7 @@ body{font-family:'Courier New',monospace;background:#0d0d0f;color:#c8c8d0;height
     <div class="no-srv" id="noSrvMsg" style="display:none">no servers yet</div>
     <div class="hbtn prim" onclick="showCreateModal()">+ create server</div>
     <div class="hbtn" onclick="showJoinModal()">&#9658; join with code</div>
+    <div class="hbtn" onclick="showModsModal()" style="border-color:#3a2a6a;color:#9a88e8">&#9670; mods</div>
   </div>
 </div>
 
@@ -265,6 +300,7 @@ body{font-family:'Courier New',monospace;background:#0d0d0f;color:#c8c8d0;height
       <div class="sh-acts">
         <span class="sh-act" onclick="showInviteModal()">&#9670; invite</span>
         <span class="sh-act" id="manageBtn" style="display:none" onclick="showModPanel()">&#9632; manage</span>
+        <span class="sh-act" onclick="showGroqModal()">&#9632; ai bot</span>
       </div>
     </div>
     <div class="sb-body">
@@ -272,6 +308,12 @@ body{font-family:'Courier New',monospace;background:#0d0d0f;color:#c8c8d0;height
       <div id="txtChanList"></div>
       <div class="sec" style="margin-top:5px">voice channels<button class="sec-add" id="addVcBtn" onclick="openAddChan('voice')">+</button></div>
       <div id="vcChanList"></div>
+    </div>
+    <div style="border-top:1px solid #151520;flex-shrink:0">
+      <div style="padding:8px 15px 4px;font-size:9px;letter-spacing:0.16em;color:#3a3a4a;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between">
+        online <span id="onlineCount" style="color:#3a7a3a">0</span>
+      </div>
+      <div id="onlineList" style="max-height:140px;overflow-y:auto;padding-bottom:4px"></div>
     </div>
     <div class="sb-footer">
       <div class="me-av has-tip" id="meAv"><div class="tip" id="meTip"></div></div>
@@ -285,11 +327,13 @@ body{font-family:'Courier New',monospace;background:#0d0d0f;color:#c8c8d0;height
     <div class="text-view" id="textView" style="display:none">
       <div class="view-hdr">
         <span class="vh-icon">#</span><span id="txtViewName"></span>
-        <span id="botIndicator" style="margin-left:auto;font-size:10px;color:#3a9a6a;display:none">&#9632; bot</span>
       </div>
+      <div class="drop-overlay" id="dropOverlay"><div class="drop-overlay-icon">&#9660;</div><div class="drop-overlay-lbl">drop image to send</div></div>
       <div class="msgs" id="msgsArea"></div>
       <div class="restrict-bar" id="restrictBar" style="display:none">you are restricted from sending messages</div>
       <div class="input-wrap" id="inputWrap">
+        <button class="timg-btn" onclick="document.getElementById('imgFileIn').click()" title="send image">+</button>
+        <input type="file" id="imgFileIn" accept="image/*" style="display:none" onchange="sendImage(this)"/>
         <input class="tinput" id="txtInput" placeholder="message... (type @bot to chat with AI)" onkeydown="if(event.key==='Enter')sendText()"/>
         <button class="tsend" onclick="sendText()">&#9658;</button>
       </div>
@@ -317,6 +361,7 @@ body{font-family:'Courier New',monospace;background:#0d0d0f;color:#c8c8d0;height
       <div class="banned-sub" id="bannedSub"></div>
     </div>
   </div>
+
 </div>
 
 <!-- MODALS -->
@@ -351,6 +396,14 @@ body{font-family:'Courier New',monospace;background:#0d0d0f;color:#c8c8d0;height
     <div class="mt-btn" id="mt-voice" onclick="selChanType('voice')">&#9670; voice</div>
   </div>
   <input class="mi" id="chanNameIn" placeholder="channel name..." maxlength="40"/>
+  <div class="priv-toggle-row" onclick="togglePrivChan()">
+    <div class="priv-track" id="privTrack"><div class="priv-thumb"></div></div>
+    <div class="priv-lbl" id="privLbl">public channel</div>
+  </div>
+  <div id="privUsersWrap" style="display:none">
+    <div class="priv-note">enter usernames who can see &amp; chat (comma-separated). owners &amp; admins always have access.</div>
+    <input class="mi" id="privUsersIn" placeholder="e.g. alice, bob, charlie" style="margin-bottom:6px"/>
+  </div>
   <div class="mrow"><button class="m-cancel" onclick="closeModals()">cancel</button><button class="m-ok" onclick="confirmAddChan()">create</button></div>
 </div></div>
 
@@ -361,21 +414,12 @@ body{font-family:'Courier New',monospace;background:#0d0d0f;color:#c8c8d0;height
   <div class="mrow" style="margin-top:10px"><button class="m-cancel" onclick="closeModals()">close</button></div>
 </div></div>
 
-<div class="modal-bg" id="botModal"><div class="modal">
-  <div class="modal-title">&#9632; channel bot</div>
-  <div class="modal-sub">responds when someone says <strong>@bot</strong> or the bot's name.</div>
-  <div class="bot-section">
-    <div class="bot-sec-title"><div class="bot-dot" id="botActiveDot"></div>bot settings</div>
-    <div style="font-size:10px;color:#3a6a4a;margin-bottom:5px">bot name</div>
-    <input class="bi" id="botNameIn" placeholder="e.g. StudyBot..." maxlength="30"/>
-    <div style="font-size:10px;color:#3a6a4a;margin-bottom:5px">personality / system prompt</div>
-    <textarea class="bta" id="botSysIn" placeholder="e.g. You are a helpful study assistant..."></textarea>
-    <div style="font-size:10px;color:#3a6a4a;margin-bottom:5px">anthropic api key</div>
-    <input class="bkey" id="botApiKey" placeholder="sk-ant-..." type="password"/>
-    <div class="bkey-note">stored only in your browser. get a free key at <a href="https://console.anthropic.com" target="_blank" style="color:#3a9a6a">console.anthropic.com</a></div>
-    <div style="height:10px"></div>
-    <div class="btoggle" onclick="toggleBotEnabled()">
-      <div class="btoggle-track" id="botToggleTrack"><div class="btoggle-thumb"></div></div>
+
+      <div class="btoggle-lbl" id="botToggleLbl">bot disabled</div>
+    </div>
+  </div>
+  <div class="mrow"><button class="m-cancel" onclick="closeModals()">cancel</button><button class="m-ok" onclick="saveBotSettings()">save</button></div>
+</div></div>
       <div class="btoggle-lbl" id="botToggleLbl">bot disabled</div>
     </div>
   </div>
@@ -390,11 +434,120 @@ body{font-family:'Courier New',monospace;background:#0d0d0f;color:#c8c8d0;height
   <div class="merr" id="tbErr"></div>
 </div></div>
 
+
+<div class="modal-bg" id="groqModal"><div class="modal">
+  <div class="modal-title">&#9632; ai bot</div>
+  <div class="modal-sub">type <strong>@bot</strong> in any channel. server admins set the key once — everyone gets the bot.</div>
+  <div id="groqSharedStatus" style="display:none;font-size:11px;color:#3a9a6a;margin-bottom:10px;padding:7px 10px;background:#0a1a0e;border:1px solid #1a3a22;border-radius:6px"></div>
+  <div id="groqAdminSection">
+    <div style="font-size:10px;color:#4a4a5a;margin-bottom:5px;text-transform:uppercase;letter-spacing:.1em">groq api key <span style="color:#3a3a4a">(admin only · free at console.groq.com/keys)</span></div>
+    <input class="mi" id="groqKeyIn" placeholder="gsk_... (leave blank to use embedded shared key)" type="password"/>
+    <div style="font-size:10px;color:#4a4a5a;margin-bottom:5px;margin-top:8px;text-transform:uppercase;letter-spacing:.1em">model</div>
+    <select class="mi" id="groqModelIn" style="cursor:pointer">
+      <option value="llama-3.3-70b-versatile">llama 3.3 70b (recommended)</option>
+      <option value="llama3-70b-8192">llama3 70b</option>
+      <option value="llama3-8b-8192">llama3 8b (fastest)</option>
+      <option value="mixtral-8x7b-32768">mixtral 8x7b</option>
+      <option value="gemma2-9b-it">gemma2 9b</option>
+      <option value="deepseek-r1-distill-llama-70b">deepseek r1</option>
+    </select>
+    <div style="font-size:10px;color:#4a4a5a;margin-bottom:5px;margin-top:8px;text-transform:uppercase;letter-spacing:.1em">bot personality</div>
+    <textarea class="mi" id="groqSysIn" placeholder="You are a helpful assistant..." style="resize:vertical;min-height:60px;font-size:11px"></textarea>
+    <div class="mrow"><button class="m-cancel" onclick="closeModals()">cancel</button><button class="m-ok" onclick="saveGroqSettings()">save for everyone</button></div>
+  </div>
+  <div id="groqMemberClose" style="margin-top:8px"><button class="m-cancel" style="width:100%" onclick="closeModals()">close</button></div>
+</div></div>
+<div id="imgLightbox" onclick="this.classList.remove('show')"><img id="imgLightboxImg" src="" alt=""/></div>
 <div class="toast" id="toast"></div>
 
+<!-- MODS MODAL -->
+<div class="modal-bg" id="modsModal"><div class="modal" style="width:370px;max-height:90vh">
+  <div class="modal-title">&#9670; mods</div>
+  <div class="modal-sub">load <code style="color:#7c6af7;background:#0a0a0d;padding:1px 5px;border-radius:4px;font-size:10px">.js</code> mod files to customize cheatchat. mods persist across reloads.</div>
+  <div id="modDropZone" style="border:2px dashed #252535;border-radius:10px;padding:18px;text-align:center;cursor:pointer;transition:border-color 0.2s;margin-bottom:12px;background:#0a0a0d"
+    onclick="document.getElementById('modFileIn').click()"
+    ondragover="event.preventDefault();document.getElementById('modDropZone').style.borderColor='#7c6af7'"
+    ondragleave="document.getElementById('modDropZone').style.borderColor='#252535'"
+    ondrop="handleModDrop(event)">
+    <div style="font-size:22px;color:#3a3a4a;margin-bottom:4px">&#9651;</div>
+    <div style="font-size:11px;color:#3a3a4a">click or drag a <span style="color:#7c6af7">.js</span> mod file</div>
+    <input type="file" id="modFileIn" accept=".js" style="display:none" onchange="handleModFileInput(this)"/>
+  </div>
+  <div id="modsList" style="display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto"></div>
+  <div id="noModsMsg" style="font-size:11px;color:#3a3a4a;text-align:center;padding:10px 0">no mods loaded</div>
+
+  <div class="mrow" style="margin-top:12px"><button class="m-cancel" style="width:100%" onclick="closeModals()">close</button></div>
+</div></div>
+
 <!-- Trystero — uses BitTorrent trackers as free always-on relay, no server needed -->
-<script type="module">
-import {joinRoom} from 'https://esm.sh/trystero@0.21.0/torrent';
+<script>
+// ═══════════════════════════════════════════════════════════
+//  cheatchat — Supabase backend
+//  Real-time chat across ANY device, ANY network.
+//  Messages stored in the cloud, delivered instantly.
+// ═══════════════════════════════════════════════════════════
+const SUPA_URL = "https://rohmllrtlyyyopdqmthq.supabase.co";
+// ⚠️ REPLACE with your anon/public JWT key from Supabase → Project Settings → API
+// It must start with "eyJ..." (NOT "sb_publishable_...")
+const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvaG1sbHJ0bHl5eW9wZHFtdGhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3MDUwMTYsImV4cCI6MjA4OTI4MTAxNn0.-UMbgORQZSfdgtVbiE_90mkIbPY3ppUWSM33GBhf6uA";
+
+// Supabase REST + Realtime helper
+const supa = {
+  async req(method, path, body) {
+    const r = await fetch(SUPA_URL + '/rest/v1/' + path, {
+      method,
+      headers: {
+        'apikey': SUPA_KEY,
+        'Authorization': 'Bearer ' + SUPA_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': method === 'POST' ? 'return=representation' : ''
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (!r.ok) { const t = await r.text(); throw new Error(t); }
+    return r.status === 204 ? null : r.json();
+  },
+  get(path)        { return this.req('GET', path); },
+  post(path, body) { return this.req('POST', path, body); },
+  patch(path, body){ return this.req('PATCH', path, body); },
+  del(path)        { return this.req('DELETE', path); },
+  channel(name) {
+    // Supabase Realtime via WebSocket
+    const ws_url = SUPA_URL.replace('https','wss') + '/realtime/v1/websocket?apikey=' + SUPA_KEY + '&vsn=1.0.0';
+    const ws = new WebSocket(ws_url);
+    const subs = {};
+    let joined = false;
+    const queue = [];
+    ws.onopen = () => {
+      ws.send(JSON.stringify({topic:'realtime:'+name, event:'phx_join', payload:{config:{broadcast:{self:false},presence:{key:''}}}, ref:'1'}));
+    };
+    ws.onmessage = e => {
+      const msg = JSON.parse(e.data);
+      if (msg.event === 'phx_reply' && !joined) { joined = true; queue.forEach(m => ws.send(JSON.stringify(m))); queue.length = 0; }
+      if (msg.event === 'broadcast' && subs[msg.payload?.event]) subs[msg.payload.event](msg.payload.payload);
+      // heartbeat
+      if (msg.event === 'phx_reply' || msg.topic === 'phoenix') return;
+    };
+    // heartbeat every 25s
+    const hb = setInterval(() => { if(ws.readyState===1) ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:'hb'})); }, 25000);
+    return {
+      on(event, cb) { subs[event] = cb; return this; },
+      send(event, payload) {
+        const m = {topic:'realtime:'+name, event:'broadcast', payload:{event, payload}, ref:'b'};
+        if (joined) ws.send(JSON.stringify(m)); else queue.push(m);
+      },
+      close() { clearInterval(hb); ws.close(); }
+    };
+  }
+};
+
+// ═══════════════════════════════════
+//  SHARED BOT CONFIG  ← fill this in once, bot works for EVERYONE
+//  Get a free key at https://console.groq.com/keys
+// ═══════════════════════════════════
+const SHARED_GROQ_KEY   = '';   // ← paste your gsk_... key here
+const SHARED_GROQ_MODEL = 'llama-3.3-70b-versatile';
+const SHARED_GROQ_SYSP  = 'You are a helpful assistant in a group chat. Be concise and friendly.';
 
 // ═══════════════════════════════════
 //  HELPERS
@@ -406,58 +559,75 @@ const ts=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+
 const genCode=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<8;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
 const showToast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)};
 const closeModals=()=>document.querySelectorAll('.modal-bg').forEach(m=>m.classList.remove('show'));
-const roleRank=r=>({owner:4,admin:3,op:2,member:1}[r]||1);
+const roleRank=r=>({owner:4,admin:3,op:2,member:1,restricted:0}[r]||1);
 const roleLbl=r=>r||'member';
 const roleCls=r=>({owner:'rb-owner',admin:'rb-admin',op:'rb-op'}[r]||'rb-member');
 const hashP=p=>{let h=0;for(let i=0;i<p.length;i++)h=(Math.imul(31,h)+p.charCodeAt(i))|0;return h.toString(36)};
-const LS={
-  get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
-  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
-};
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
 // ═══════════════════════════════════
 //  STATE
 // ═══════════════════════════════════
-let CU=null; // currentUser {u, dn}
-let servers=[],CS=null;
-let newChanType='text',pendingTB=null,botModalChan=null,botEnabled=false;
+let CU=null, servers=[], CS=null;
+let newChanType='text', pendingTB=null, newChanPrivate=false;
+let _channel=null; // active Supabase realtime channel
 
 // ═══════════════════════════════════
-//  AUTH
+//  AUTH (cloud accounts via Supabase)
 // ═══════════════════════════════════
 window.showLoginF=()=>{document.getElementById('loginForm').style.display='';document.getElementById('regForm').style.display='none';document.getElementById('loginErr').textContent=''};
 window.showReg=()=>{document.getElementById('regForm').style.display='';document.getElementById('loginForm').style.display='none';document.getElementById('regErr').textContent=''};
 
-window.doLogin=()=>{
+window.doLogin=async()=>{
   const u=document.getElementById('loginUser').value.trim().toLowerCase();
   const p=document.getElementById('loginPass').value;
   if(!u||!p){document.getElementById('loginErr').textContent='> fill in all fields';return}
-  const accs=LS.get('cc_accs')||{};
-  if(!accs[u]){document.getElementById('loginErr').textContent='> account not found';return}
-  if(accs[u].pw!==hashP(p)){document.getElementById('loginErr').textContent='> wrong password';return}
-  CU={u,dn:accs[u].dn||u};
-  sessionStorage.setItem('cc_s',JSON.stringify(CU));
-  enterHome();
+  document.getElementById('loginErr').textContent='> signing in...';
+  try{
+    const rows=await supa.get('users?username=eq.'+encodeURIComponent(u)+'&select=*');
+    if(!rows||!rows.length){document.getElementById('loginErr').textContent='> account not found';return}
+    const acc=rows[0];
+    if(acc.pw!==hashP(p)){document.getElementById('loginErr').textContent='> wrong password';return}
+    CU={u:acc.username,dn:acc.display_name||acc.username};
+    sessionStorage.setItem('cc_s',JSON.stringify(CU));
+    // Load servers list from cloud
+    servers=acc.servers?JSON.parse(acc.servers):[];
+    document.getElementById('loginErr').textContent='';
+    enterHome();
+  }catch(e){document.getElementById('loginErr').textContent='> '+e.message}
 };
 
-window.doRegister=()=>{
+window.doRegister=async()=>{
   const raw=document.getElementById('regUser').value.trim();
   const u=raw.toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,'');
-  const p=document.getElementById('regPass').value;
-  const p2=document.getElementById('regPass2').value;
+  const p=document.getElementById('regPass').value,p2=document.getElementById('regPass2').value;
   const dn=document.getElementById('regDisplay').value.trim()||raw||u;
   if(!u||!p){document.getElementById('regErr').textContent='> fill in all fields';return}
   if(u.length<2){document.getElementById('regErr').textContent='> username too short';return}
   if(p.length<4){document.getElementById('regErr').textContent='> password must be 4+ chars';return}
   if(p!==p2){document.getElementById('regErr').textContent='> passwords do not match';return}
-  const accs=LS.get('cc_accs')||{};
-  if(accs[u]){document.getElementById('regErr').textContent='> "'+u+'" is taken';return}
-  accs[u]={pw:hashP(p),dn};LS.set('cc_accs',accs);
-  CU={u,dn};sessionStorage.setItem('cc_s',JSON.stringify(CU));
-  enterHome();
+  document.getElementById('regErr').textContent='> creating account...';
+  try{
+    const existing=await supa.get('users?username=eq.'+encodeURIComponent(u)+'&select=username');
+    if(existing&&existing.length){document.getElementById('regErr').textContent='> "'+u+'" is taken';return}
+    await supa.post('users',{username:u,pw:hashP(p),display_name:dn,servers:'[]'});
+    CU={u,dn};sessionStorage.setItem('cc_s',JSON.stringify(CU));
+    servers=[];
+    document.getElementById('regErr').textContent='';
+    enterHome();
+  }catch(e){document.getElementById('regErr').textContent='> '+e.message}
 };
 
-window.doLogout=()=>{
+window.doLogout=async()=>{
+  // Clean up voice call first
+  if(_vc.inCall){
+    if(_channel)_channel.send('vc_leave',{username:CU?.u,chan_id:_vc.chanId});
+    await leaveVoiceClean();
+  }
+  if(_channel){_channel.send('offline',{username:CU?.u});_channel.close();_channel=null;}
+  if(window._onlineHB){clearInterval(window._onlineHB);window._onlineHB=null;}
+  if(CS&&CU)try{supa.del('presence?server_code=eq.'+CS.code+'&username=eq.'+CU.u);}catch{}
+  clearOnlinePanel();
   sessionStorage.removeItem('cc_s');CU=null;servers=[];CS=null;
   document.getElementById('app').style.display='none';
   document.getElementById('homeScreen').style.display='none';
@@ -474,271 +644,247 @@ function enterHome(){
   document.getElementById('homeScreen').style.display='flex';
   const av=document.getElementById('homeAv');av.style.background=rc('u'+CU.u);av.textContent=ini(CU.dn);
   document.getElementById('homeUn').textContent=CU.dn+' (@'+CU.u+')';
-  const saved=LS.get('cc_srvs_'+CU.u)||[];
-  servers=saved.map(s=>makeSrv(s.name,s.code));
+  // servers already loaded at login; fallback to LS for offline
+  if(!servers||!servers.length)servers=LS.get('cc_srvs_'+CU.u)||[];
   renderHomeServers();
 }
 
 function renderHomeServers(){
   const list=document.getElementById('srvList'),noMsg=document.getElementById('noSrvMsg'),hs=document.getElementById('homeSb');
   list.innerHTML='';hs.innerHTML='<div class="spill add" onclick="showCreateModal()">+</div>';
-  if(!servers.length){noMsg.style.display='block';return}noMsg.style.display='none';
+  if(!servers.length){noMsg.style.display='block';return}
+  noMsg.style.display='none';
   servers.forEach(srv=>{
     const row=document.createElement('div');row.className='srow';
-    row.innerHTML=`<div class="srow-av" style="background:${rc(srv.code)}">${ini(srv.name)}</div><div><div style="font-size:11px;color:#c8c8d0">${esc(srv.name)}</div><div style="font-size:10px;color:#3a3a4a">${srv.code}</div></div>`;
+    row.innerHTML='<div class="srow-av" style="background:'+rc(srv.code)+'">'+ini(srv.name)+'</div>'
+      +'<div style="flex:1;min-width:0"><div style="font-size:11px;color:#c8c8d0">'+esc(srv.name)+'</div>'
+      +'<div style="font-size:10px;color:#3a3a4a">'+srv.code+'</div></div>'
+      +'<button class="srow-leave" onclick="leaveServerByCode(event,&quot;'+esc(srv.code)+'&quot;)">leave</button>';
     row.onclick=()=>openServer(srv);list.appendChild(row);
-    const sb=document.createElement('div');sb.className='spill has-tip';sb.style.cssText=`background:${rc(srv.code)};color:#fff;font-size:10px`;
-    sb.innerHTML=ini(srv.name)+`<div class="tip">${esc(srv.name)}</div>`;sb.onclick=()=>openServer(srv);hs.appendChild(sb);
+    const sb=document.createElement('div');sb.className='spill has-tip';
+    sb.style.cssText='background:'+rc(srv.code)+';color:#fff;font-size:10px';
+    sb.innerHTML=ini(srv.name)+'<div class="tip">'+esc(srv.name)+'</div>';
+    sb.onclick=()=>openServer(srv);hs.appendChild(sb);
   });
 }
 
-function saveSrvList(){LS.set('cc_srvs_'+CU.u,servers.map(s=>({code:s.code,name:s.name})))}
+async function saveSrvList(){
+  LS.set('cc_srvs_'+CU.u,servers);
+  try{await supa.patch('users?username=eq.'+CU.u,{servers:JSON.stringify(servers)})}catch{}
+}
+
+window.leaveServerByCode=async(e,code)=>{
+  e.stopPropagation();servers=servers.filter(s=>s.code!==code);
+  await saveSrvList();renderHomeServers();showToast('left server');
+};
 
 window.showCreateModal=()=>{document.getElementById('srvNameIn').value='';document.getElementById('createErr').textContent='';document.getElementById('createModal').classList.add('show');setTimeout(()=>document.getElementById('srvNameIn').focus(),50)};
 window.showJoinModal=()=>{document.getElementById('joinCodeIn').value='';document.getElementById('joinErr').textContent='';document.getElementById('joinModal').classList.add('show');setTimeout(()=>document.getElementById('joinCodeIn').focus(),50)};
 window.showInviteModal=()=>{document.getElementById('inviteBox').textContent=CS?CS.code:'';document.getElementById('inviteModal').classList.add('show')};
 window.copyInvite=()=>{navigator.clipboard.writeText(CS?CS.code:'').then(()=>showToast('invite code copied!')).catch(()=>showToast(CS?CS.code:''))};
 
-window.createServer=()=>{
+window.createServer=async()=>{
   const name=document.getElementById('srvNameIn').value.trim();
   if(!name){document.getElementById('createErr').textContent='> enter a server name';return}
   document.getElementById('createOkBtn').disabled=true;
   const code=genCode();
-  const srv=makeSrv(name,code);
-  // Persist server metadata so anyone can load it by code
-  setRole(srv,CU.u,'owner');
-  saveServerMeta(srv);
-  servers.push(srv);saveSrvList();
-  closeModals();document.getElementById('createOkBtn').disabled=false;
-  renderHomeServers();openServer(srv);
+  const channels={text:[{id:'general',name:'general'},{id:'homework',name:'homework'}],voice:[]};
+  try{
+    await supa.post('servers',{code,name,channels:JSON.stringify(channels),owner:CU.u});
+    await supa.post('roles',{server_code:code,username:CU.u,role:'owner'});
+    const srv={name,code};
+    servers.push(srv);await saveSrvList();
+    closeModals();document.getElementById('createOkBtn').disabled=false;
+    renderHomeServers();openServer(srv);
+  }catch(e){
+    document.getElementById('createErr').textContent='> '+e.message;
+    document.getElementById('createOkBtn').disabled=false;
+  }
 };
 
-window.doJoinServer=()=>{
+window.doJoinServer=async()=>{
   const code=document.getElementById('joinCodeIn').value.trim().toLowerCase().replace(/\s/g,'');
   if(!code||code.length<4){document.getElementById('joinErr').textContent='> enter a valid code';return}
-  // Load server metadata from localStorage (saved by creator, or synced via Trystero)
-  const meta=LS.get('cc_meta_'+code);
-  if(isBanned(code,CU.u)){document.getElementById('joinErr').textContent='> you are banned from this server';return}
-  const srv=makeSrv(meta?meta.name:'',code);
-  if(meta&&meta.channels){
-    srv.channels.text=meta.channels.text||srv.channels.text;
-    srv.channels.voice=meta.channels.voice||srv.channels.voice;
+  document.getElementById('joinOkBtn').disabled=true;
+  try{
+    const rows=await supa.get('servers?code=eq.'+code+'&select=*');
+    if(!rows||!rows.length){document.getElementById('joinErr').textContent='> server not found';document.getElementById('joinOkBtn').disabled=false;return}
+    const meta=rows[0];
+    // check ban
+    const bans=await supa.get('bans?server_code=eq.'+code+'&username=eq.'+CU.u+'&select=*');
+    if(bans&&bans.length){const b=bans[0];if(b.ban_type==='perm'||(b.ban_type==='temp'&&new Date(b.until)>new Date())){document.getElementById('joinErr').textContent='> you are banned';document.getElementById('joinOkBtn').disabled=false;return}}
+    // set role if not exists
+    const roles=await supa.get('roles?server_code=eq.'+code+'&username=eq.'+CU.u+'&select=*');
+    if(!roles||!roles.length) await supa.post('roles',{server_code:code,username:CU.u,role:'member'});
+    const srv={name:meta.name,code};
+    if(!servers.find(s=>s.code===code))servers.push(srv);
+    await saveSrvList();
+    closeModals();document.getElementById('joinOkBtn').disabled=false;
+    renderHomeServers();openServer(srv);
+  }catch(e){
+    const msg=e.message||'';
+    let friendly='> '+msg;
+    if(msg.toLowerCase().includes('fetch')||msg.toLowerCase().includes('network')||msg.toLowerCase().includes('failed')){
+      friendly='> connection failed — check your internet and try again';
+    } else if(msg.toLowerCase().includes('401')||msg.toLowerCase().includes('403')||msg.toLowerCase().includes('unauthorized')){
+      friendly='> server auth error — please refresh the page';
+    } else if(msg.toLowerCase().includes('cors')){
+      friendly='> open this file via a web server, not directly from your desktop';
+    }
+    document.getElementById('joinErr').textContent=friendly;
+    document.getElementById('joinOkBtn').disabled=false;
+    console.error('[doJoinServer]',e);
   }
-  if(!getRole(srv,CU.u))setRole(srv,CU.u,'member');
-  if(!servers.find(s=>s.code===code))servers.push(srv);
-  saveSrvList();closeModals();
-  renderHomeServers();openServer(srv);
 };
 
 // ═══════════════════════════════════
-//  SERVER METADATA (persisted locally, synced via Trystero)
-// ═══════════════════════════════════
-function saveServerMeta(srv){
-  LS.set('cc_meta_'+srv.code,{name:srv.name,channels:srv.channels,updatedAt:Date.now()});
-}
-function loadServerMeta(srv){
-  const meta=LS.get('cc_meta_'+srv.code);
-  if(meta){
-    if(meta.name&&!srv.name)srv.name=meta.name;
-    if(meta.channels){mergeChans(srv,meta.channels)}
-  }
-}
-
-// ═══════════════════════════════════
-//  DATA HELPERS
-// ═══════════════════════════════════
-function makeSrv(name,code){
-  const dT=[{id:'general',name:'general'},{id:'homework',name:'homework'}];
-  const dV=[{id:'vc-main',name:'main stage'},{id:'vc-study',name:'study room'}];
-  return{name:name||'server',code,room:null,streams:{},
-    peers:{},// peerId -> {name, username}
-    announced:new Set(),
-    channels:{text:[...dT],voice:[...dV]},
-    chanMsgs:{},chanUnread:{},vcMembers:{},
-    activeChan:null,activeChanType:null,vcJoined:false,
-    localStream:null,micOn:true,camOn:true,
-    // Trystero actions
-    sendChat:null,receiveChat:null,
-    sendSignal:null,receiveSignal:null,
-    sendMeta:null,receiveMeta:null,
-    // WebRTC peer connections for video/audio
-    peerConns:{}
-  };
-}
-function getModData(code){return LS.get('cc_md_'+code)||{roles:{},bans:{},restricted:[]}}
-function saveMod(code,data){LS.set('cc_md_'+code,data)}
-function getRole(srv,u){const md=getModData(srv.code);return (md.roles&&md.roles[u])||'member'}
-function setRole(srv,u,r){const md=getModData(srv.code);if(!md.roles)md.roles={};md.roles[u]=r;saveMod(srv.code,md)}
-function isBanned(code,u){const md=getModData(code);if(!md.bans||!md.bans[u])return false;const b=md.bans[u];if(b.type==='perm')return true;if(b.type==='temp'&&b.until>Date.now())return true;delete md.bans[u];saveMod(code,md);return false}
-function isRestricted(code,u){const md=getModData(code);return md.restricted&&md.restricted.includes(u)}
-function getBotCfg(code,chanId){return LS.get('cc_bot_'+code+'_'+chanId)||{enabled:false,name:'Bot',systemPrompt:'You are a helpful assistant.',apiKey:''}}
-function saveBotCfg(code,chanId,cfg){LS.set('cc_bot_'+code+'_'+chanId,cfg)}
-function getSavedMsgs(code,chanId){return LS.get('cc_msgs_'+CU.u+'_'+code+'_'+chanId)||[]}
-function saveMsgs(code,chanId,msgs){LS.set('cc_msgs_'+CU.u+'_'+code+'_'+chanId,msgs.slice(-300))}
-function mergeChans(srv,remote){
-  if(remote.text)remote.text.forEach(c=>{if(!srv.channels.text.find(x=>x.id===c.id)){srv.channels.text.push(c);if(!srv.chanMsgs[c.id])srv.chanMsgs[c.id]=getSavedMsgs(srv.code,c.id);if(!srv.chanUnread[c.id])srv.chanUnread[c.id]=0}});
-  if(remote.voice)remote.voice.forEach(c=>{if(!srv.channels.voice.find(x=>x.id===c.id)){srv.channels.voice.push(c);srv.vcMembers[c.id]=new Set()}});
-}
-
-// ═══════════════════════════════════
-//  OPEN SERVER — uses Trystero (BitTorrent trackers)
-//  No host needed. Anyone in the same "room" (server code) 
-//  can connect to each other directly via WebRTC.
+//  OPEN SERVER
 // ═══════════════════════════════════
 async function openServer(srv){
-  if(isBanned(srv.code,CU.u)){
-    CS=srv;setupAppUI(srv);showView('banned');
-    document.getElementById('bannedSub').textContent='you are banned from this server.';
-    buildSrvStrip();renderSidebar();return;
+  // Clean up any active voice call before switching servers
+  if(_vc.inCall){
+    if(_channel)_channel.send('vc_leave',{username:CU.u,chan_id:_vc.chanId});
+    await leaveVoiceClean();
   }
+  if(_channel){_channel.send('offline',{username:CU.u});_channel.close();_channel=null;}
+  clearOnlinePanel();
   CS=srv;
-  loadServerMeta(srv);
-  setupAppUI(srv);
-  // Load saved messages
-  srv.channels.text.forEach(ch=>{if(!srv.chanMsgs[ch.id]||!srv.chanMsgs[ch.id].length)srv.chanMsgs[ch.id]=getSavedMsgs(srv.code,ch.id)});
-  buildSrvStrip();renderSidebar();showView('welcome');updateCtrl();renderMyRole();
-
-  // Get media
-  if(!srv.localStream)srv.localStream=await getMedia(srv);
-
-  // Join Trystero room — this is the magic:
-  // Trystero uses BitTorrent DHT + WebTorrent trackers as free relay.
-  // Anyone who joins the same appId+roomId gets connected automatically.
-  // NO server, NO host required. Works 24/7 as long as trackers are up.
-  if(srv.room){try{srv.room.leave()}catch{}}
-  
-  const room=joinRoom({appId:'cheatchat-v1'},srv.code);
-  srv.room=room;
-
-  // Setup data channels
-  const [sendChat,receiveChat]=room.makeAction('chat');
-  const [sendMeta,receiveMeta]=room.makeAction('meta');
-  const [sendMod,receiveMod]=room.makeAction('mod');
-  const [sendVCState,receiveVCState]=room.makeAction('vcstate');
-  const [sendVCChan,receiveVCChan]=room.makeAction('vcchan');
-  const [sendCamState,receiveCamState]=room.makeAction('camstate');
-
-  srv.sendChat=sendChat;srv.sendMeta=sendMeta;srv.sendMod=sendMod;
-  srv.sendVCState=sendVCState;srv.sendVCChan=sendVCChan;srv.sendCamState=sendCamState;
-
-  // When a new peer joins the room
-  room.onPeerJoin(peerId=>{
-    srv.peers[peerId]={name:'...',username:''};
-    // Send them our intro + server meta
-    sendMeta({
-      type:'hello',name:CU.dn,username:CU.u,
-      srvName:srv.name,channels:srv.channels,
-      mod:getModData(srv.code)
-    },[peerId]);
-  });
-
-  room.onPeerLeave(peerId=>{
-    const p=srv.peers[peerId];
-    if(p&&p.name&&srv.announced.has(peerId)){
-      sysToAll(srv,p.name+' left');
-      srv.announced.delete(peerId);
-    }
-    // Clean up VC
-    Object.values(srv.vcMembers).forEach(s=>s.delete(peerId));
-    delete srv.peers[peerId];
-    if(srv.peerConns[peerId]){try{srv.peerConns[peerId].close()}catch{}delete srv.peerConns[peerId]}
-    const t=document.getElementById('tile-'+peerId);if(t)t.remove();layout();
-    if(CS===srv)renderSidebar();updateVCCount();
-  });
-
-  // Receive meta (hellos, server info, mod updates)
-  receiveMeta((data,peerId)=>{
-    if(data.type==='hello'){
-      srv.peers[peerId]={name:data.name,username:data.username};
-      if(!srv.announced.has(peerId)){
-        srv.announced.add(peerId);
-        if(data.srvName&&!srv.name)srv.name=data.srvName;
-        if(data.channels)mergeChans(srv,data.channels);
-        if(data.mod)saveMod(srv.code,data.mod);
-        if(!getRole(srv,data.username))setRole(srv,data.username,'member');
-        saveServerMeta(srv);
-        sysToAll(srv,data.name+' joined');
-        if(CS===srv)renderSidebar();
-        // Reply with our hello so they know us
-        sendMeta({type:'hello',name:CU.dn,username:CU.u,srvName:srv.name,channels:srv.channels,mod:getModData(srv.code)},[peerId]);
-      } else {
-        // Update their info
-        if(data.channels)mergeChans(srv,data.channels);
-        if(data.mod)saveMod(srv.code,data.mod);
-        if(CS===srv)renderSidebar();
-      }
-    } else if(data.type==='mod'){
-      applyModData(srv,data);
-      if(CS===srv){renderSidebar();renderMyRole()}
-    } else if(data.type==='new-chan'){
-      if(data.ct==='text'&&!srv.channels.text.find(c=>c.id===data.cid)){srv.channels.text.push({id:data.cid,name:data.cn});srv.chanMsgs[data.cid]=[];srv.chanUnread[data.cid]=0}
-      if(data.ct==='voice'&&!srv.channels.voice.find(c=>c.id===data.cid)){srv.channels.voice.push({id:data.cid,name:data.cn});srv.vcMembers[data.cid]=new Set()}
-      saveServerMeta(srv);
-      if(CS===srv)renderSidebar();
-    }
-  });
-
-  // Receive chat messages
-  receiveChat((data,peerId)=>{
-    const p=srv.peers[peerId];
-    const msg={name:data.name||p?.name||'?',text:data.text,time:data.time,username:data.username||p?.username||peerId,isMe:false};
-    const chanId=data.chanId;
-    if(!srv.chanMsgs[chanId])srv.chanMsgs[chanId]=[];
-    srv.chanMsgs[chanId].push(msg);saveMsgs(srv.code,chanId,srv.chanMsgs[chanId]);
-    if(CS===srv&&srv.activeChan===chanId&&srv.activeChanType==='text'){renderMsg(msg)}
-    else{srv.chanUnread[chanId]=(srv.chanUnread[chanId]||0)+1;if(CS===srv)renderSidebar()}
-    // Bot response
-    maybeBotRespond(srv,chanId,msg.name,msg.text,msg.username);
-  });
-
-  // Receive mod actions
-  receiveMod((data,peerId)=>{
-    applyModData(srv,data);
-    if(CS===srv){renderSidebar();renderMyRole();updateInputBar()}
-  });
-
-  // Receive VC channel join/leave
-  receiveVCChan((data,peerId)=>{
-    if(data.type==='join'){
-      srv.vcMembers[data.chanId]=srv.vcMembers[data.chanId]||new Set();
-      srv.vcMembers[data.chanId].add(peerId);
-      if(CS===srv){renderSidebar();if(srv.activeChan===data.chanId&&srv.activeChanType==='voice')renderVCLobby(srv,data.chanId)}
-      // If we're in the same VC, establish video/audio
-      if(srv.vcJoined&&srv.activeChan===data.chanId)connectVideoAudio(srv,peerId);
-    } else if(data.type==='leave'){
-      if(srv.vcMembers[data.chanId])srv.vcMembers[data.chanId].delete(peerId);
-      if(CS===srv){renderSidebar();if(srv.activeChan===data.chanId&&srv.activeChanType==='voice')renderVCLobby(srv,data.chanId)}
-      const t=document.getElementById('tile-'+peerId);if(t)t.remove();layout();updateVCCount();
-    }
-  });
-
-  // Receive cam/mic state
-  receiveCamState((data,peerId)=>{
-    const v=document.getElementById('vid-'+peerId),av=document.getElementById('av-'+peerId);
-    if(!data.camOn){if(v)v.style.display='none';if(av)av.style.display='flex'}
-    else if(v&&v.srcObject){v.style.display='block';if(av)av.style.display='none'}
-  });
-
-  // Handle incoming streams (WebRTC audio/video via Trystero)
-  room.onPeerStream((stream,peerId)=>{
-    const p=srv.peers[peerId];
-    addVTile(srv,peerId,p?.name||'peer',stream);
-    setVCStatus('connected','green');
-  });
-}
-
-// ═══════════════════════════════════
-//  VIDEO / AUDIO
-// ═══════════════════════════════════
-async function getMedia(srv){
-  try{return await navigator.mediaDevices.getUserMedia({video:true,audio:true})}
-  catch(e){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});srv.camOn=false;return s}catch(e2){srv.camOn=false;srv.micOn=false;return new MediaStream()}}
-}
-
-function connectVideoAudio(srv,peerId){
-  if(!srv.localStream||!srv.room)return;
-  // Trystero handles stream sharing via its built-in WebRTC
-  srv.room.addStream(srv.localStream,[peerId]);
+  try{
+    const rows=await supa.get('servers?code=eq.'+srv.code+'&select=*');
+    if(!rows||!rows.length){showToast('server not found');return}
+    const meta=rows[0];
+    srv.name=meta.name;
+    srv.channels=typeof meta.channels==='string'?JSON.parse(meta.channels):meta.channels;
+    srv.chanUnread={};(srv.channels.text||[]).forEach(ch=>{srv.chanUnread[ch.id]=0});
+    // my role
+    const rr=await supa.get('roles?server_code=eq.'+srv.code+'&username=eq.'+CU.u+'&select=*');
+    srv.myRole=(rr&&rr.length)?rr[0].role:'member';
+    // check ban
+    const bb=await supa.get('bans?server_code=eq.'+srv.code+'&username=eq.'+CU.u+'&select=*');
+    if(bb&&bb.length){const b=bb[0];if(b.ban_type==='perm'||(b.ban_type==='temp'&&new Date(b.until)>new Date())){
+      setupAppUI(srv);buildSrvStrip();renderSidebar();showView('banned');
+      document.getElementById('bannedSub').textContent='you are banned from this server.';return;
+    }}
+    setupAppUI(srv);buildSrvStrip();renderSidebar();showView('welcome');renderMyRole();
+    // Load cloud bot config for this server
+    try{
+      const bc=await supa.get('bot_configs?server_code=eq.'+srv.code+'&select=*');
+      if(bc&&bc.length)srv.botCfg={apiKey:bc[0].api_key,model:bc[0].model,systemPrompt:bc[0].system_prompt};
+    }catch{}
+    // Subscribe to realtime broadcast channel for this server
+    _channel=supa.channel('server:'+srv.code);
+    _channel
+      .on('msg', data=>{
+        const msg={...data,isMe:data.username===CU.u};
+        const chanId=data.chan_id;
+        if(CS===srv&&srv.activeChan===chanId&&srv.activeChanType==='text'){
+          renderMsg(msg);playNotif();
+          if(!data.username?.startsWith('__bot__'))maybeGroqRespond(srv,chanId,data.name,data.text||'',data.username,false);
+        } else {
+          srv.chanUnread[chanId]=(srv.chanUnread[chanId]||0)+1;
+          if(CS===srv)renderSidebar();
+          playNotif();
+        }
+      })
+      .on('delete_msg', data=>{
+        const el=document.querySelector('[data-msgid="'+CSS.escape(data.id)+'"]');if(el)el.remove();
+      })
+      .on('update_channels', data=>{
+        srv.channels=data.channels;if(CS===srv)renderSidebar();
+      })
+      .on('update_role', data=>{
+        if(data.username===CU.u){srv.myRole=data.role;if(CS===srv){renderMyRole();updateInputBar();}}
+      })
+      .on('ban', data=>{
+        if(data.username===CU.u){showView('banned');document.getElementById('bannedSub').textContent='you have been banned.';}
+      })
+      .on('online', data=>{
+        if(data.username&&data.username!==CU.u){
+          addOnlineUser(data.username,data.dn);
+          // re-announce ourselves so they see us too
+          setTimeout(()=>{if(_channel)_channel.send('online',{username:CU.u,dn:CU.dn});},300);
+        }
+      })
+      .on('offline', data=>{
+        removeOnlineUser(data.username);
+      })
+      .on('vc_join', async data=>{
+        if(!_vc.inCall||data.username===CU.u||data.chan_id!==_vc.chanId)return;
+        const pc=createPeerConn(data.username,data.dn);
+        const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+        _channel.send('vc_signal',{from:CU.u,dn:CU.dn,to:data.username,type:'offer',sdp:pc.localDescription,chan_id:_vc.chanId});
+      })
+      .on('vc_signal', async data=>{
+        if(data.to!==CU.u||!_vc.inCall||data.chan_id!==_vc.chanId)return;
+        if(data.type==='offer'){
+          const pc=createPeerConn(data.from,data.dn);
+          await pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
+          // Flush any ICE candidates that arrived before remote description was set
+          for(const c of (_vc.iceBuf[data.from]||[])){try{await pc.addIceCandidate(new RTCIceCandidate(c));}catch{}}
+          delete _vc.iceBuf[data.from];
+          const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
+          _channel.send('vc_signal',{from:CU.u,dn:CU.dn,to:data.from,type:'answer',sdp:pc.localDescription,chan_id:_vc.chanId});
+        }else if(data.type==='answer'){
+          const pc=_vc.peers[data.from];
+          if(pc&&pc.signalingState!=='stable'){
+            await pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
+            // Flush buffered ICE candidates after setting remote description
+            for(const c of (_vc.iceBuf[data.from]||[])){try{await pc.addIceCandidate(new RTCIceCandidate(c));}catch{}}
+            delete _vc.iceBuf[data.from];
+          }
+        }
+      })
+      .on('vc_ice', async data=>{
+        if(data.to!==CU.u||!_vc.inCall||data.chan_id!==_vc.chanId)return;
+        const pc=_vc.peers[data.from];
+        if(!pc||!data.candidate)return;
+        // Buffer candidates if remote description not set yet (avoids lost ICE candidates)
+        if(!pc.remoteDescription){
+          if(!_vc.iceBuf[data.from])_vc.iceBuf[data.from]=[];
+          _vc.iceBuf[data.from].push(data.candidate);
+        }else{
+          try{await pc.addIceCandidate(new RTCIceCandidate(data.candidate));}catch(e){console.warn('ICE add error:',e);}
+        }
+      })
+      .on('vc_leave', data=>{
+        if(data.chan_id!==_vc.chanId)return;
+        removePeerTile(data.username);
+        if(_vc.peers[data.username]){try{_vc.peers[data.username].close();}catch{} delete _vc.peers[data.username];}
+        delete _vc.iceBuf[data.username];
+      });
+    // ── Presence: upsert self, fetch everyone, heartbeat every 15s ──
+    (async()=>{
+      try{
+        // upsert self into presence table
+        const existing=await supa.get('presence?server_code=eq.'+srv.code+'&username=eq.'+CU.u+'&select=username');
+        if(existing&&existing.length) await supa.patch('presence?server_code=eq.'+srv.code+'&username=eq.'+CU.u,{display_name:CU.dn,last_seen:new Date().toISOString()});
+        else await supa.post('presence',{server_code:srv.code,username:CU.u,display_name:CU.dn,last_seen:new Date().toISOString()});
+        // fetch all users active in last 45s
+        const cutoff=new Date(Date.now()-45000).toISOString();
+        const online=await supa.get('presence?server_code=eq.'+srv.code+'&last_seen=gte.'+cutoff+'&select=*');
+        clearOnlinePanel();
+        (online||[]).forEach(p=>{addOnlineUser(p.username,p.display_name,p.username===CU.u);});
+      }catch{}
+    })();
+    // add self immediately so panel isn't empty
+    addOnlineUser(CU.u,CU.dn,true);
+    // announce to peers via realtime
+    setTimeout(()=>{if(_channel)_channel.send('online',{username:CU.u,dn:CU.dn});},400);
+    // heartbeat: every 15s update DB + re-fetch online list + re-announce
+    if(window._onlineHB)clearInterval(window._onlineHB);
+    window._onlineHB=setInterval(async()=>{
+      if(!CS||CS!==srv)return;
+      try{await supa.patch('presence?server_code=eq.'+srv.code+'&username=eq.'+CU.u,{last_seen:new Date().toISOString()});}catch{}
+      if(_channel)_channel.send('online',{username:CU.u,dn:CU.dn});
+      // re-fetch full list to catch anyone who joined without realtime
+      try{
+        const cutoff=new Date(Date.now()-45000).toISOString();
+        const online=await supa.get('presence?server_code=eq.'+srv.code+'&last_seen=gte.'+cutoff+'&select=*');
+        clearOnlinePanel();
+        (online||[]).forEach(p=>{addOnlineUser(p.username,p.display_name,p.username===CU.u);});
+      }catch{}
+    },15000);
+  }catch(e){showToast('connection error: '+e.message)}
 }
 
 function setupAppUI(srv){
@@ -746,7 +892,6 @@ function setupAppUI(srv){
   document.getElementById('app').style.display='flex';
   document.getElementById('srvName').textContent=srv.name||'server';
   const av=document.getElementById('meAv');
-  // Remove old text nodes, keep .tip child
   Array.from(av.childNodes).forEach(n=>{if(n.nodeType===3)n.remove()});
   av.insertAdjacentText('afterbegin',ini(CU.dn));
   av.style.background=rc('u'+CU.u);
@@ -755,438 +900,902 @@ function setupAppUI(srv){
 }
 
 // ═══════════════════════════════════
-//  CHANNELS
+//  SIDEBAR
 // ═══════════════════════════════════
 function renderSidebar(){
   const srv=CS;if(!srv)return;
   document.getElementById('srvName').textContent=srv.name||'server';
-  const tc=document.getElementById('txtChanList'),vc=document.getElementById('vcChanList');tc.innerHTML='';vc.innerHTML='';
-  srv.channels.text.forEach(ch=>{
+  const tc=document.getElementById('txtChanList'),vc=document.getElementById('vcChanList');
+  tc.innerHTML='';vc.innerHTML='';
+  (srv.channels.text||[]).forEach(ch=>{
+    if(!canAccessChan(srv,ch))return;
     const u=srv.chanUnread[ch.id]||0,active=srv.activeChan===ch.id&&srv.activeChanType==='text';
-    const botOn=getBotCfg(srv.code,ch.id).enabled;
+    const isPriv=!!(ch.allowed);
     const d=document.createElement('div');d.className='ch'+(active?' active':'');
-    d.innerHTML=`<span class="ch-icon">#</span><span class="ch-name">${esc(ch.name)}</span>${u&&!active?`<span class="ch-badge">${u>9?'9+':u}</span>`:botOn?'<span class="ch-bot-dot"></span>':''}`;
+    d.innerHTML='<span class="ch-icon">#</span><span class="ch-name">'+esc(ch.name)+'</span>'
+      +(u&&!active?'<span class="ch-badge">'+(u>9?'9+':u)+'</span>':isPriv?'<span class="ch-lock">🔒</span>':'');
     d.onclick=()=>openTextChan(ch.id,ch.name);tc.appendChild(d);
   });
-  srv.channels.voice.forEach(ch=>{
-    const members=[...(srv.vcMembers[ch.id]||new Set())];
-    const active=srv.activeChan===ch.id&&srv.activeChanType==='voice';
-    const liveN=members.length+(active?1:0);
-    const d=document.createElement('div');d.className='ch'+(active?' active':'');
-    d.innerHTML=`<span class="ch-icon">&#9670;</span><span class="ch-name">${esc(ch.name)}</span>${liveN?`<span class="vc-live"><span class="vc-dot"></span>${liveN}</span>`:''}`;
+  (srv.channels.voice||[]).forEach(ch=>{
+    const d=document.createElement('div');d.className='ch';
+    d.innerHTML='<span class="ch-icon">&#9670;</span><span class="ch-name">'+esc(ch.name)+'</span>';
     d.onclick=()=>openVoiceChan(ch.id,ch.name);vc.appendChild(d);
-    if(liveN){
-      const sub=document.createElement('div');sub.className='vc-sub';
-      if(active){const u=document.createElement('div');u.className='vc-user';u.innerHTML=`<div class="vc-uav" style="background:${rc('u'+CU.u)}">${ini(CU.dn)}</div>${esc(CU.dn)}`;sub.appendChild(u)}
-      members.forEach(pid=>{const p=srv.peers[pid];if(p?.name){const u=document.createElement('div');u.className='vc-user';u.innerHTML=`<div class="vc-uav" style="background:${rc(pid)}">${ini(p.name)}</div>${esc(p.name)}`;sub.appendChild(u)}});
-      vc.appendChild(sub);
-    }
   });
 }
 
-function openTextChan(id,name){
+function canAccessChan(srv,ch){
+  if(!ch.allowed)return true;
+  if(roleRank(srv.myRole||'member')>=3)return true;
+  return ch.allowed.includes(CU.u);
+}
+
+// ═══════════════════════════════════
+//  TEXT CHANNEL
+// ═══════════════════════════════════
+async function openTextChan(id,name){
   const srv=CS;if(!srv)return;
-  if(isBanned(srv.code,CU.u))return;
-  if(srv.activeChanType==='voice')leaveVoiceClean(srv);
   srv.activeChan=id;srv.activeChanType='text';srv.chanUnread[id]=0;
   showView('text');document.getElementById('txtViewName').textContent=name;
   const area=document.getElementById('msgsArea');area.innerHTML='';
-  (srv.chanMsgs[id]||[]).forEach(m=>m.sys?appendSys(m.text):renderMsg(m));
-  area.scrollTop=area.scrollHeight;
-  const botOn=getBotCfg(srv.code,id).enabled;
-  document.getElementById('botIndicator').style.display=botOn?'':'none';
   renderSidebar();updateInputBar();document.getElementById('txtInput').focus();
-}
-
-function openVoiceChan(id,name){
-  const srv=CS;if(!srv)return;
-  if(isBanned(srv.code,CU.u))return;
-  if(srv.activeChan===id&&srv.activeChanType==='voice')return;
-  if(srv.activeChanType==='voice')leaveVoiceClean(srv);
-  srv.activeChan=id;srv.activeChanType='voice';srv.vcJoined=false;
-  showView('voice');document.getElementById('vcViewName').textContent=name;document.getElementById('vcLobbyName').textContent=name;
-  document.getElementById('vcLobby').style.display='flex';document.getElementById('vgrid').style.display='none';document.getElementById('vcbar').style.display='none';
-  document.getElementById('vgrid').innerHTML='';
-  srv.vcMembers[id]=srv.vcMembers[id]||new Set();
-  renderVCLobby(srv,id);renderSidebar();updateVCCount();
-  setVCStatus('click join to enter','amber');
-}
-
-function renderVCLobby(srv,chanId){
-  const el=document.getElementById('vcLobbyMems');el.innerHTML='';
-  const members=[...(srv.vcMembers[chanId]||new Set())];
-  if(!members.length){el.innerHTML='<div style="font-size:11px;color:#252535">no one here yet</div>';return}
-  members.forEach(pid=>{const p=srv.peers[pid];const name=p?.name||'peer';const d=document.createElement('div');d.className='vc-lm-av has-tip';d.style.background=rc(pid);d.innerHTML=ini(name)+`<div class="tip">${esc(name)}</div>`;el.appendChild(d)});
-}
-
-window.joinVoiceNow=async()=>{
-  const srv=CS;if(!srv||!srv.activeChan)return;
-  if(isBanned(srv.code,CU.u))return;
-  const chanId=srv.activeChan;srv.vcJoined=true;
-  document.getElementById('vcLobby').style.display='none';
-  document.getElementById('vgrid').style.display='grid';
-  document.getElementById('vcbar').style.display='flex';
-  setVCStatus('connecting...','amber');
-  // Request fresh media if needed
-  if(!srv.localStream||srv.localStream.getTracks().every(t=>t.readyState==='ended')){
-    srv.localStream=await getMedia(srv);
-  }
-  addMyTile(srv);updateCtrl();updateVCCount();
-  // Tell others we joined this VC channel
-  if(srv.sendVCChan)srv.sendVCChan({type:'join',chanId});
-  // Share our stream with anyone already in the channel
-  const membersInChan=[...(srv.vcMembers[chanId]||new Set())];
-  membersInChan.forEach(pid=>connectVideoAudio(srv,pid));
-  if(srv.room&&srv.localStream)srv.room.addStream(srv.localStream);
-  setVCStatus('in voice channel','green');
-  renderSidebar();
-};
-
-window.leaveVoice=()=>{
-  const srv=CS;if(!srv||srv.activeChanType!=='voice')return;
-  const cid=srv.activeChan;
-  leaveVoiceClean(srv);srv.activeChan=null;srv.activeChanType=null;srv.vcJoined=false;
-  if(srv.sendVCChan)srv.sendVCChan({type:'leave',chanId:cid});
-  showView('welcome');renderSidebar();
-};
-
-function leaveVoiceClean(srv){
-  if(srv.room&&srv.localStream){try{srv.room.removeStream(srv.localStream)}catch{}}
-  document.getElementById('vgrid').innerHTML='';
-  document.getElementById('vgrid').style.display='none';
-  document.getElementById('vcbar').style.display='none';
-  document.getElementById('vcLobby').style.display='flex';
-  srv.vcJoined=false;
-}
-
-function addMyTile(srv){
-  const g=document.getElementById('vgrid');if(document.getElementById('tile-me'))return;
-  const t=document.createElement('div');t.className='vtile';t.id='tile-me';
-  const camAvail=srv.localStream&&srv.localStream.getVideoTracks().length>0&&srv.camOn;
-  t.innerHTML=`<div class="tile-av" id="av-me" style="display:${camAvail?'none':'flex'}"><div class="av-c" style="background:${rc('u'+CU.u)}">${ini(CU.dn)}</div></div><video id="vid-me" autoplay muted playsinline style="display:${camAvail?'block':'none'}"></video><div class="tlabel">${esc(CU.dn)} (you)</div>`;
-  g.appendChild(t);
-  const v=document.getElementById('vid-me');
-  if(camAvail)v.srcObject=srv.localStream;
-  layout();
-}
-
-function addVTile(srv,pid,pname,stream){
-  let tile=document.getElementById('tile-'+pid);
-  if(!tile){
-    const g=document.getElementById('vgrid');tile=document.createElement('div');tile.className='vtile';tile.id='tile-'+pid;
-    tile.innerHTML=`<div class="tile-av" id="av-${pid}"><div class="av-c" style="background:${rc(pid)}">${ini(pname||'?')}</div></div><video id="vid-${pid}" autoplay playsinline style="display:none"></video><div class="tlabel">${esc(pname||'peer')}</div>`;
-    g.appendChild(tile);layout();
-  }
-  const v=document.getElementById('vid-'+pid),av=document.getElementById('av-'+pid);
-  if(stream&&stream.getVideoTracks().length>0){v.srcObject=stream;v.style.display='block';if(av)av.style.display='none'}
-  else if(stream&&stream.getAudioTracks().length>0){
-    // Audio only — still show av, but pipe audio
-    const audio=document.createElement('audio');audio.autoplay=true;audio.srcObject=stream;tile.appendChild(audio);
-  }
-  updateVCCount();
-}
-
-function setVCStatus(msg,color){
-  document.getElementById('vcStatusTxt').textContent=msg;
-  const dot=document.getElementById('vcStatusDot');
-  dot.className='status-dot '+color;
+  // Load last 100 messages from Supabase
+  try{
+    const msgs=await supa.get('messages?server_code=eq.'+srv.code+'&chan_id=eq.'+id+'&order=created_at.asc&limit=100&select=*');
+    (msgs||[]).forEach(m=>renderMsg({...m,isMe:m.username===CU.u}));
+    area.scrollTop=area.scrollHeight;
+  }catch(e){showToast('could not load messages')}
 }
 
 // ═══════════════════════════════════
-//  TEXT CHAT
+//  NOTIFICATION SOUND
 // ═══════════════════════════════════
-window.sendText=()=>{
+const notifAudio=new Audio('https://raw.githubusercontent.com/yiyiyiyiyiyiyiiyy/textures/main/universfield-new-notification-09-352705.mp3');
+notifAudio.volume=0.5;
+function playNotif(){try{notifAudio.currentTime=0;notifAudio.play().catch(()=>{})}catch{}}
+
+// ═══════════════════════════════════
+//  SEND MESSAGE
+// ═══════════════════════════════════
+window.sendText=async()=>{
   const srv=CS;if(!srv||!srv.activeChan)return;
-  if(isBanned(srv.code,CU.u)||isRestricted(srv.code,CU.u))return;
+  if(roleRank(srv.myRole||'member')<=0)return;
   const inp=document.getElementById('txtInput'),txt=inp.value.trim();if(!txt)return;
-  inp.value='';const t=ts();
-  const msg={name:CU.dn,text:txt,time:t,username:CU.u,isMe:true};
-  if(!srv.chanMsgs[srv.activeChan])srv.chanMsgs[srv.activeChan]=[];
-  srv.chanMsgs[srv.activeChan].push(msg);
-  saveMsgs(srv.code,srv.activeChan,srv.chanMsgs[srv.activeChan]);
-  renderMsg(msg);
-  if(srv.sendChat)srv.sendChat({type:'text',chanId:srv.activeChan,name:CU.dn,text:txt,time:t,username:CU.u});
-  maybeBotRespond(srv,srv.activeChan,CU.dn,txt,CU.u);
+  inp.value='';
+  const msg={server_code:srv.code,chan_id:srv.activeChan,username:CU.u,name:CU.dn,text:txt,time:ts()};
+  try{
+    const saved=await supa.post('messages',msg);
+    const m=Array.isArray(saved)?saved[0]:saved;
+    renderMsg({...m,isMe:true});
+    // broadcast to other connected peers via realtime
+    if(_channel)_channel.send('msg',{...m,isMe:false});
+    // trigger bot if message contains @bot
+    maybeGroqRespond(srv,srv.activeChan,CU.dn,txt,CU.u,true);
+    // auto-cleanup: delete oldest messages beyond 100 in this channel
+    try{
+      const all=await supa.get('messages?server_code=eq.'+srv.code+'&chan_id=eq.'+srv.activeChan+'&order=created_at.asc&select=id');
+      if(all&&all.length>100){
+        const toDelete=all.slice(0,all.length-100);
+        await Promise.all(toDelete.map(r=>supa.del('messages?id=eq.'+r.id)));
+      }
+    }catch{}
+  }catch(e){showToast('send failed: '+e.message)}
 };
 
+window.sendImage=input=>{
+  const srv=CS;if(!srv||!srv.activeChan)return;
+  const file=input.files[0];if(!file)return;
+  sendImageFile(file);input.value='';
+};
+
+function sendImageFile(file){
+  const srv=CS;if(!srv||!srv.activeChan)return;
+  if(file.size>800*1024){showToast('image too large (max 800kb)');return}
+  const reader=new FileReader();
+  reader.onload=async e=>{
+    const msg={server_code:srv.code,chan_id:srv.activeChan,username:CU.u,name:CU.dn,text:'',img_data:e.target.result,time:ts()};
+    try{
+      const saved=await supa.post('messages',msg);
+      const m=Array.isArray(saved)?saved[0]:saved;
+      renderMsg({...m,imgData:m.img_data,isMe:true});
+      if(_channel)_channel.send('msg',{...m,imgData:m.img_data,isMe:false});
+    }catch(er){showToast('upload failed')}
+  };
+  reader.readAsDataURL(file);
+}
+
+// Drag-and-drop images into chat
+(()=>{
+  const getOverlay=()=>document.getElementById('dropOverlay');
+  document.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';});
+  document.addEventListener('dragenter',e=>{
+    e.preventDefault();
+    if(!CS||!CS.activeChan||CS.activeChanType!=='text')return;
+    if(e.dataTransfer.types&&[...e.dataTransfer.types].includes('Files'))
+      getOverlay().classList.add('active');
+  });
+  document.addEventListener('dragleave',e=>{
+    if(e.relatedTarget===null)getOverlay().classList.remove('active');
+  });
+  document.addEventListener('drop',e=>{
+    e.stopPropagation();e.preventDefault();
+    getOverlay().classList.remove('active');
+    if(!CS||!CS.activeChan||CS.activeChanType!=='text')return;
+    const files=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));
+    if(!files.length){showToast('drop an image file');return;}
+    files.forEach(f=>sendImageFile(f));
+  });
+})();
+
+window.deleteMsg=async(id,chanId)=>{
+  const srv=CS;if(!srv||!id)return;
+  await supa.del('messages?id=eq.'+id);
+  const el=document.querySelector('[data-msgid="'+CSS.escape(id)+'"]');if(el)el.remove();
+  if(_channel)_channel.send('delete_msg',{id});
+};
+
+// ═══════════════════════════════════
+//  RENDER MESSAGE
+// ═══════════════════════════════════
 function renderMsg(msg){
   const area=document.getElementById('msgsArea');if(!area)return;
-  const isMe=msg.username===CU.u;const isBot=msg.isBot||msg.username?.startsWith('__bot__');
-  const uid=msg.username||msg.name;const srv=CS;
-  const role=isBot?null:(srv?getRole(srv,uid):null);
-  const d=document.createElement('div');d.className='tmsg';
+  const isMe=msg.isMe||(msg.username===CU.u);
+  const isBot=msg.isBot||msg.username?.startsWith('__bot__');
+  const uid=msg.username||msg.name;
+  const srv=CS;
+  const d=document.createElement('div');
+  d.className='tmsg';
+  const msgId=String(msg.id||msg.msgId||'');
+  if(msgId)d.dataset.msgid=msgId;
+  const myDn=CU?.dn||'';
+  const imgData=msg.imgData||msg.img_data;
+  if(!isMe&&myDn&&(msg.text||'').toLowerCase().includes('#'+myDn.toLowerCase()))d.classList.add('mentioned');
+  // mod menu
   let menu='';
-  if(!isMe&&!isBot&&srv){
-    const myRole=getRole(srv,CU.u);
-    if(roleRank(myRole)>roleRank(role)){
-      menu=`<div class="ctx">
-        <div class="ctx-i" onclick="doMod('set-role','${esc(uid)}','admin')">make admin</div>
-        <div class="ctx-i" onclick="doMod('set-role','${esc(uid)}','op')">make op</div>
-        <div class="ctx-i" onclick="doMod('set-role','${esc(uid)}','member')">demote</div>
-        <div class="ctx-sep"></div>
-        <div class="ctx-i" onclick="doMod('restrict','${esc(uid)}')">restrict</div>
-        <div class="ctx-i" onclick="doMod('temp-ban','${esc(uid)}')">temp ban</div>
-        <div class="ctx-i red" onclick="doMod('perm-ban','${esc(uid)}')">perm ban</div>
-      </div>`;
-    }
+  if(!isBot&&!isMe&&srv&&roleRank(srv.myRole||'member')>=2&&uid!==CU.u){
+    menu=`<div class="ctx"><div class="ctx-i" onclick="doMod('set-role','${esc(uid)}','op')">make op</div><div class="ctx-sep"></div><div class="ctx-i red" onclick="doMod('perm-ban','${esc(uid)}')">ban</div></div>`;
   }
+  const canDelete=msgId&&(isMe||roleRank(srv?.myRole||'member')>=3);
+  const delBtn=canDelete?`<button class="msg-del" onclick="deleteMsg('${msgId}','${esc(srv?.activeChan||'')}')">✕</button>`:'';
   const avColor=isBot?'#1a4a2a':rc('u'+uid);
   const nameCls=isBot?'tn-bot':isMe?'tn-me':'tn-them';
-  const roleStr=(!isBot&&role&&role!=='member')?`<span class="tmsg-role ${roleCls(role)}">${roleLbl(role)}</span>`:'';
-  d.innerHTML=`<div class="tmsg-av" style="background:${avColor}">${isBot?'&#9632;':ini(msg.name)}${menu}</div><div class="tmsg-body"><div class="tmsg-meta"><span class="tmsg-name ${nameCls}">${esc(msg.name)}</span>${roleStr}<span class="tmsg-time">${msg.time||ts()}</span></div><div class="tmsg-text${isBot?' bot-txt':''}">${esc(msg.text)}</div></div>`;
-  area.appendChild(d);area.scrollTop=area.scrollHeight;
+  // render text
+  const renderText=t=>{
+    const urlRx=/(https?:\/\/[^\s<>"]+)/g;
+    const mentionRx=/(#[^\s#.,!?;:'"()[\]{}]+)/g;
+    return esc(t).replace(/&amp;|&lt;|&gt;/g,m=>({'&amp;':'&','&lt;':'<','&gt;':'>'}[m]))
+      .split(urlRx).map(part=>{
+        if(urlRx.test(part)){urlRx.lastIndex=0;return`<a href="${part}" target="_blank" rel="noopener noreferrer">${esc(part)}</a>`}
+        return part.split(mentionRx).map(seg=>{
+          if(mentionRx.test(seg)){mentionRx.lastIndex=0;
+            const isMeM=myDn&&seg.toLowerCase()==='#'+myDn.toLowerCase();
+            return`<span class="mention${isMeM?' me':''}">${esc(seg)}</span>`;
+          }return esc(seg);
+        }).join('');
+      }).join('');
+  };
+  const isImgUrl=t=>{try{const u=new URL(t.trim());return/\.(jpe?g|png|gif|webp|svg)(\?.*)?$/i.test(u.pathname)}catch{return false}};
+  let bodyExtra='';
+  if(imgData){
+    bodyExtra=`<img class="tmsg-img" src="${imgData}" alt="image" onclick="openLightbox(this.src)"/>`;
+  }else if(msg.text&&isImgUrl(msg.text.trim())){
+    bodyExtra=`<img class="tmsg-img" src="${esc(msg.text.trim())}" alt="image" onclick="openLightbox(this.src)" onerror="this.style.display='none'"/>`;
+  }else if(msg.text&&/(https?:\/\/[^\s]+)/.test(msg.text)){
+    const url=msg.text.match(/(https?:\/\/[^\s]+)/)[0];
+    bodyExtra=`<div class="tmsg-link-embed"><a class="tle-url" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a></div>`;
+  }
+  const displayText=imgData?'':renderText(msg.text||'');
+  d.innerHTML=`<div class="tmsg-av" style="background:${avColor}">${isBot?'&#9632;':ini(msg.name)}${menu}</div>`
+    +`<div class="tmsg-body"><div class="tmsg-meta"><span class="tmsg-name ${nameCls}">${esc(msg.name)}</span>`
+    +`<span class="tmsg-time">${msg.time||ts()}</span></div>`
+    +`<div class="tmsg-text${isBot?' bot-txt':''}">${displayText}</div>${bodyExtra}</div>${delBtn}`;
+  area.appendChild(d);
+  area.scrollTop=area.scrollHeight;
 }
-
-function sysToAll(srv,text){
-  srv.channels.text.forEach(ch=>{
-    if(!srv.chanMsgs[ch.id])srv.chanMsgs[ch.id]=[];
-    srv.chanMsgs[ch.id].push({sys:true,text});
-    if(CS===srv&&srv.activeChan===ch.id&&srv.activeChanType==='text')appendSys(text);
-  });
-  if(CS===srv)renderSidebar();
-}
-function appendSys(text){const area=document.getElementById('msgsArea');if(!area)return;const d=document.createElement('div');d.className='sysmsg';d.textContent='— '+text+' —';area.appendChild(d);area.scrollTop=area.scrollHeight}
+window.openLightbox=src=>{document.getElementById('imgLightboxImg').src=src;document.getElementById('imgLightbox').classList.add('show')};
 
 // ═══════════════════════════════════
 //  AI BOT
 // ═══════════════════════════════════
-async function maybeBotRespond(srv,chanId,senderName,text,senderUser){
-  if(senderUser===CU.u&&senderUser.startsWith('__bot__'))return;
-  const cfg=getBotCfg(srv.code,chanId);
-  if(!cfg.enabled||!cfg.apiKey)return;
-  const lower=text.toLowerCase();const botNameL=(cfg.name||'bot').toLowerCase();
-  if(!lower.includes('@bot')&&!lower.includes('@'+botNameL)&&!lower.includes(botNameL))return;
-  const history=(srv.chanMsgs[chanId]||[]).slice(-15).filter(m=>!m.sys).map(m=>({role:m.username?.startsWith('__bot__')?'assistant':'user',content:m.name+': '+m.text}));
-  showBotTyping(chanId,cfg.name,srv);
-  try{
-    const resp=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,system:cfg.systemPrompt||'You are a helpful assistant.',messages:history.length?history:[{role:'user',content:senderName+': '+text}]})
-    });
-    hideBotTyping();
-    if(!resp.ok){showToast('bot error: '+resp.status);return}
-    const data=await resp.json();const reply=data.content?.[0]?.text||'...';
-    const botMsg={name:cfg.name,text:reply,time:ts(),username:'__bot__'+chanId,isBot:true};
-    if(!srv.chanMsgs[chanId])srv.chanMsgs[chanId]=[];
-    srv.chanMsgs[chanId].push(botMsg);saveMsgs(srv.code,chanId,srv.chanMsgs[chanId]);
-    if(CS===srv&&srv.activeChan===chanId&&srv.activeChanType==='text')renderMsg(botMsg);
-    else{srv.chanUnread[chanId]=(srv.chanUnread[chanId]||0)+1;if(CS===srv)renderSidebar()}
-    if(srv.sendChat)srv.sendChat({type:'text',chanId,name:cfg.name,text:reply,time:botMsg.time,username:botMsg.username});
-  }catch(e){hideBotTyping();showToast('bot: '+e.message)}
-}
-function showBotTyping(chanId,botName,srv){
-  if(!CS||CS!==srv||CS.activeChan!==chanId)return;
-  const area=document.getElementById('msgsArea');
-  const el=document.createElement('div');el.className='bot-typing';el.id='bot-typing';
-  el.innerHTML=`<div class="bdots"><div class="bd"></div><div class="bd"></div><div class="bd"></div></div><div class="bot-tn">${esc(botName||'Bot')} is thinking...</div>`;
-  area.appendChild(el);area.scrollTop=area.scrollHeight;
-}
-function hideBotTyping(){const el=document.getElementById('bot-typing');if(el)el.remove()}
 
-window.openBotModal=chanId=>{
-  botModalChan=chanId;const srv=CS;if(!srv)return;
-  const cfg=getBotCfg(srv.code,chanId);
-  document.getElementById('botNameIn').value=cfg.name||'Bot';
-  document.getElementById('botSysIn').value=cfg.systemPrompt||'You are a helpful assistant in a group chat. Be concise and friendly.';
-  document.getElementById('botApiKey').value=cfg.apiKey||'';
-  botEnabled=cfg.enabled||false;
-  const track=document.getElementById('botToggleTrack'),lbl=document.getElementById('botToggleLbl'),dot=document.getElementById('botActiveDot');
-  track.className='btoggle-track'+(botEnabled?' on':'');lbl.textContent=botEnabled?'bot enabled':'bot disabled';dot.className='bot-dot'+(botEnabled?' on':'');
-  document.getElementById('botModal').classList.add('show');
+
+
+
+// ═══════════════════════════════════
+//  GROQ AI BOT  (@bot trigger)
+// ═══════════════════════════════════
+const GROQ_LS_KEY='cc_groq_cfg';
+// Returns effective config: personal override > server cloud cfg > shared hardcoded key
+function getGroqCfg(){
+  const local=LS.get(GROQ_LS_KEY);
+  if(local&&local.apiKey)return local;
+  // Try cloud-stored server bot cfg (loaded into CS.botCfg when openServer runs)
+  if(CS?.botCfg?.apiKey)return CS.botCfg;
+  // Fall back to shared key embedded in this file
+  return{apiKey:SHARED_GROQ_KEY,model:SHARED_GROQ_MODEL,systemPrompt:SHARED_GROQ_SYSP};
+}
+function saveGroqCfgData(cfg){LS.set(GROQ_LS_KEY,cfg)}
+
+window.showGroqModal=async()=>{
+  // Admins/owners see full config + cloud save. Members just see status.
+  const isAdmin=CS&&roleRank(CS.myRole||'member')>=3;
+  const sharedActive=!!(SHARED_GROQ_KEY||(CS?.botCfg?.apiKey));
+  document.getElementById('groqSharedStatus').style.display=sharedActive?'':'none';
+  document.getElementById('groqSharedStatus').textContent=sharedActive?'✓ shared bot key is active — @bot works for everyone':'';
+  document.getElementById('groqAdminSection').style.display=isAdmin?'':'none';
+  const cfg=CS?.botCfg||getGroqCfg();
+  document.getElementById('groqKeyIn').value=(isAdmin&&cfg.apiKey!==SHARED_GROQ_KEY)?cfg.apiKey||'':'';
+  const sel=document.getElementById('groqModelIn');
+  sel.value=cfg.model||SHARED_GROQ_MODEL;if(!sel.value)sel.value=SHARED_GROQ_MODEL;
+  document.getElementById('groqSysIn').value=cfg.systemPrompt||SHARED_GROQ_SYSP;
+  document.getElementById('groqModal').classList.add('show');
 };
-window.toggleBotEnabled=()=>{
-  botEnabled=!botEnabled;
-  const track=document.getElementById('botToggleTrack'),lbl=document.getElementById('botToggleLbl'),dot=document.getElementById('botActiveDot');
-  track.className='btoggle-track'+(botEnabled?' on':'');lbl.textContent=botEnabled?'bot enabled':'bot disabled';dot.className='bot-dot'+(botEnabled?' on':'');
+
+window.saveGroqSettings=async()=>{
+  const isAdmin=CS&&roleRank(CS.myRole||'member')>=3;
+  const key=document.getElementById('groqKeyIn').value.trim();
+  const model=document.getElementById('groqModelIn').value||SHARED_GROQ_MODEL;
+  const sys=document.getElementById('groqSysIn').value.trim()||SHARED_GROQ_SYSP;
+  const cfg={apiKey:key||SHARED_GROQ_KEY,model,systemPrompt:sys};
+  if(isAdmin&&CS){
+    // Save to Supabase so everyone in the server gets it
+    try{
+      const existing=await supa.get('bot_configs?server_code=eq.'+CS.code+'&select=server_code');
+      if(existing&&existing.length) await supa.patch('bot_configs?server_code=eq.'+CS.code,{api_key:cfg.apiKey,model:cfg.model,system_prompt:cfg.systemPrompt});
+      else await supa.post('bot_configs',{server_code:CS.code,api_key:cfg.apiKey,model:cfg.model,system_prompt:cfg.systemPrompt});
+      CS.botCfg=cfg;
+      showToast('bot settings saved for everyone on this server');
+    }catch{
+      // Table may not exist yet — fall back to localStorage
+      saveGroqCfgData({apiKey:key,model,systemPrompt:sys});
+      showToast(key?'bot ready (local) — type @bot to use it':'key cleared');
+    }
+  }else{
+    saveGroqCfgData({apiKey:key,model,systemPrompt:sys});
+    showToast(key?'personal bot override saved':'using shared bot key');
+  }
+  closeModals();
 };
-window.saveBotSettings=()=>{
-  const srv=CS;if(!srv||!botModalChan)return;
-  const cfg={enabled:botEnabled,name:document.getElementById('botNameIn').value.trim()||'Bot',systemPrompt:document.getElementById('botSysIn').value.trim(),apiKey:document.getElementById('botApiKey').value.trim()};
-  saveBotCfg(srv.code,botModalChan,cfg);closeModals();showToast(cfg.enabled?'bot enabled':'bot disabled');renderSidebar();
-  if(CS===srv&&srv.activeChan===botModalChan)document.getElementById('botIndicator').style.display=cfg.enabled?'':'none';
+
+async function maybeGroqRespond(srv,chanId,senderName,text,senderUser,fromSelf){
+  if(!text||senderUser?.startsWith('__bot__'))return;
+  if(!fromSelf)return; // only the SENDER calls the bot — prevents everyone calling it simultaneously
+  if(!text.toLowerCase().includes('@bot'))return;
+  const cfg=getGroqCfg();
+  if(!cfg.apiKey){showToast('no bot key — ask server admin to configure the ai bot');return;}
+  const cleanText=text.replace(/@bot\b/gi,'').trim();
+  // show typing indicator
+  const area=document.getElementById('msgsArea');
+  const typingEl=document.createElement('div');typingEl.className='bot-typing';typingEl.id='groq-typing';
+  typingEl.innerHTML='<div class="bdots"><div class="bd"></div><div class="bd"></div><div class="bd"></div></div><div class="bot-tn">bot is thinking...</div>';
+  if(area){area.appendChild(typingEl);area.scrollTop=area.scrollHeight;}
+  try{
+    const resp=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+      method:'POST',
+      mode:'cors',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},
+      body:JSON.stringify({
+        model:cfg.model||'llama-3.3-70b-versatile',
+        messages:[
+          {role:'system',content:cfg.systemPrompt||'You are a helpful assistant.'},
+          {role:'user',content:senderName+': '+cleanText}
+        ]
+      })
+    });
+    const el=document.getElementById('groq-typing');if(el)el.remove();
+    if(!resp.ok){
+      const e=await resp.json().catch(()=>({}));
+      showToast('groq '+resp.status+': '+(e.error?.message||JSON.stringify(e)));
+      return;
+    }
+    const data=await resp.json();
+    const reply=data.choices?.[0]?.message?.content||'...';
+    const botMsg={server_code:srv.code,chan_id:chanId,username:'__bot__',name:'Bot',text:reply,time:ts()};
+    const saved=await supa.post('messages',botMsg);
+    const m=Array.isArray(saved)?saved[0]:saved;
+    renderMsg({...m,isBot:true,isMe:false});
+    if(_channel)_channel.send('msg',{...m,isBot:true,isMe:false});
+  }catch(e){
+    const el=document.getElementById('groq-typing');if(el)el.remove();
+    showToast('groq error: '+e.message);
+  }
+}
+
+// ═══════════════════════════════════
+//  VOICE CHAT  (Pure WebRTC — free, unlimited minutes)
+//  Signaling: Supabase Realtime  |  NAT: STUN + free TURN
+// ═══════════════════════════════════
+const STUN_CFG={iceServers:[
+  {urls:'stun:stun.l.google.com:19302'},
+  {urls:'stun:stun1.l.google.com:19302'},
+  {urls:'turn:openrelay.metered.ca:80',  username:'openrelayproject',credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443', username:'openrelayproject',credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}
+]};
+
+let _vc={
+  chanId:null,chanName:null,
+  peers:{},    // username -> RTCPeerConnection
+  iceBuf:{},   // username -> buffered ICE candidates
+  audioNodes:{},// username -> {src,gain} Web Audio nodes
+  localStream:null,
+  audioCtx:null, // unlocked on user gesture (join button click)
+  micOn:true,
+  camOn:false,
+  inCall:false,
+  _hb:null,
+  _speakInt:null
 };
+
+async function openVoiceChan(id,name){
+  const srv=CS;if(!srv)return;
+  if(_vc.chanId===id){showView('voice');return;}
+  if(_vc.inCall){
+    if(_channel)_channel.send('vc_leave',{username:CU.u,chan_id:_vc.chanId});
+    await leaveVoiceClean();
+  }
+  _vc.chanId=id;_vc.chanName=name;
+  showView('voice');
+  document.getElementById('vcViewName').textContent=name;
+  document.getElementById('vcLobbyName').textContent=name;
+  document.getElementById('vcLobby').style.display='flex';
+  document.getElementById('vgrid').style.display='none';
+  document.getElementById('vcbar').style.display='none';
+  document.getElementById('vgrid').innerHTML='';
+  document.getElementById('vcLobbyMems').innerHTML='';
+  setVCStatus('click join to enter','amber');
+  updateVCCount();
+  try{
+    const cutoff=new Date(Date.now()-30000).toISOString();
+    const members=await supa.get('vc_presence?server_code=eq.'+srv.code+'&chan_id=eq.'+id+'&last_seen=gte.'+cutoff+'&select=*');
+    (members||[]).forEach(m=>renderVCLobbyMember(m.username,m.display_name||m.username));
+  }catch{}
+}
+
+window.joinVoiceNow=async()=>{
+  const srv=CS;if(!srv||!_vc.chanId)return;
+  setVCStatus('getting microphone...','amber');
+
+  // ── Unlock AudioContext on this user gesture ──
+  // This is critical — audio from remote peers won't play unless the AudioContext
+  // is created/resumed during a user gesture (button click). This bypasses autoplay policy.
+  try{
+    _vc.audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(_vc.audioCtx.state==='suspended')await _vc.audioCtx.resume();
+  }catch(e){console.warn('AudioContext failed:',e);}
+
+  // ── Get media (audio required, video optional) ──
+  try{
+    try{
+      _vc.localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{width:640,height:480,facingMode:'user'}});
+      _vc.camOn=true;
+    }catch{
+      _vc.localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+      _vc.camOn=false;
+    }
+  }catch(e){showToast('mic error: '+e.message);setVCStatus('mic denied','red');return;}
+
+  _vc.inCall=true;_vc.micOn=true;
+  document.getElementById('vcLobby').style.display='none';
+  document.getElementById('vgrid').style.display='grid';
+  document.getElementById('vcbar').style.display='flex';
+  addMyTile();updateCtrl();setVCStatus('in voice channel','green');
+  updateVCCount();
+
+  // ── Speaking detection for local mic ──
+  startSpeakDetect('tile-me',_vc.localStream,_vc.audioCtx);
+
+  const chanId=_vc.chanId;
+
+  // ── Write to vc_presence ──
+  try{
+    const ex=await supa.get('vc_presence?server_code=eq.'+srv.code+'&chan_id=eq.'+chanId+'&username=eq.'+CU.u+'&select=username');
+    if(ex&&ex.length) await supa.patch('vc_presence?server_code=eq.'+srv.code+'&chan_id=eq.'+chanId+'&username=eq.'+CU.u,{display_name:CU.dn,last_seen:new Date().toISOString()});
+    else await supa.post('vc_presence',{server_code:srv.code,chan_id:chanId,username:CU.u,display_name:CU.dn,last_seen:new Date().toISOString()});
+  }catch(e){console.warn('vc_presence write:',e.message);}
+
+  // ── Broadcast join — existing members send us offers ──
+  if(_channel)_channel.send('vc_join',{username:CU.u,dn:CU.dn,chan_id:chanId});
+
+  // ── Re-broadcast after 1.5s (race condition fix) ──
+  setTimeout(()=>{if(_vc.inCall&&_channel)_channel.send('vc_join',{username:CU.u,dn:CU.dn,chan_id:chanId});},1500);
+
+  // ── 4s fallback: directly connect to anyone we missed ──
+  setTimeout(async()=>{
+    if(!_vc.inCall)return;
+    try{
+      const cutoff=new Date(Date.now()-35000).toISOString();
+      const others=await supa.get('vc_presence?server_code=eq.'+srv.code+'&chan_id=eq.'+chanId+'&username=neq.'+CU.u+'&last_seen=gte.'+cutoff+'&select=*');
+      if(!others||!others.length)return;
+      for(const peer of others){
+        if(_vc.peers[peer.username])continue;
+        if(CU.u<peer.username){
+          const pc=createPeerConn(peer.username,peer.display_name||peer.username);
+          const offer=await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          if(_channel)_channel.send('vc_signal',{from:CU.u,dn:CU.dn,to:peer.username,type:'offer',sdp:pc.localDescription,chan_id:chanId});
+        }else{
+          if(_channel)_channel.send('vc_join',{username:CU.u,dn:CU.dn,chan_id:chanId});
+        }
+      }
+    }catch(e){console.warn('vc fallback:',e.message);}
+  },4000);
+
+  // ── Presence heartbeat every 20s ──
+  if(_vc._hb)clearInterval(_vc._hb);
+  _vc._hb=setInterval(async()=>{
+    if(!_vc.inCall)return;
+    try{await supa.patch('vc_presence?server_code=eq.'+srv.code+'&chan_id=eq.'+chanId+'&username=eq.'+CU.u,{last_seen:new Date().toISOString()});}catch{}
+  },20000);
+};
+
+function createPeerConn(remoteUser,dn){
+  if(_vc.peers[remoteUser]){try{_vc.peers[remoteUser].close();}catch{} delete _vc.peers[remoteUser]; removePeerTile(remoteUser);}
+  const pc=new RTCPeerConnection(STUN_CFG);
+  _vc.peers[remoteUser]=pc;
+  if(_vc.localStream)_vc.localStream.getTracks().forEach(t=>pc.addTrack(t,_vc.localStream));
+
+  pc.ontrack=e=>{
+    const stream=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);
+    addPeerTile(remoteUser,dn,stream);
+  };
+  pc.onicecandidate=e=>{
+    if(e.candidate&&_channel)
+      _channel.send('vc_ice',{from:CU.u,to:remoteUser,candidate:e.candidate,chan_id:_vc.chanId});
+  };
+  pc.onconnectionstatechange=()=>{
+    if(pc.connectionState==='failed'||pc.connectionState==='disconnected'){
+      removePeerTile(remoteUser);
+      if(_vc.audioNodes[remoteUser]){try{_vc.audioNodes[remoteUser].src.disconnect();}catch{} delete _vc.audioNodes[remoteUser];}
+      delete _vc.peers[remoteUser];
+    }
+    setVCStatus(pc.connectionState==='connected'?'in voice channel':'connecting...', pc.connectionState==='connected'?'green':'amber');
+  };
+  return pc;
+}
+
+function addMyTile(){
+  const g=document.getElementById('vgrid');
+  if(document.getElementById('tile-me'))return;
+  const t=document.createElement('div');t.className='vtile';t.id='tile-me';t.style.position='relative';
+  t.innerHTML=`<div class="tile-av" id="tile-me-av"><div class="av-c" style="background:${rc('u'+CU.u)}">${ini(CU.dn)}</div></div>`
+    +`<div class="tlabel">${esc(CU.dn)} (you)</div>`;
+  if(_vc.camOn&&_vc.localStream&&_vc.localStream.getVideoTracks().length){
+    const vid=document.createElement('video');
+    vid.autoplay=true;vid.muted=true;vid.playsInline=true;
+    vid.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+    vid.srcObject=_vc.localStream;
+    t.insertBefore(vid,t.firstChild);
+    document.getElementById('tile-me-av')&&(document.getElementById('tile-me-av').style.display='none');
+  }
+  t.title='click to fullscreen';
+  t.insertAdjacentHTML('beforeend','<div id="fsHint">⤢ fullscreen</div>');
+  t.addEventListener('click',()=>toggleTileFullscreen(t));
+  g.appendChild(t);layout();
+}
+
+function addPeerTile(username,dn,stream){
+  const g=document.getElementById('vgrid');
+  const tileId='tile-'+username;
+
+  // ── Route audio through Web Audio API (bypasses autoplay restriction) ──
+  if(_vc.audioCtx&&stream.getAudioTracks().length){
+    // Disconnect old node if exists
+    if(_vc.audioNodes[username]){try{_vc.audioNodes[username].src.disconnect();}catch{}}
+    try{
+      const src=_vc.audioCtx.createMediaStreamSource(stream);
+      src.connect(_vc.audioCtx.destination);
+      _vc.audioNodes[username]={src};
+      // Speaking detection for remote user
+      startSpeakDetect(tileId,stream,_vc.audioCtx);
+    }catch(e){console.warn('audio route error:',e);}
+  }
+
+  const hasVideo=stream.getVideoTracks&&stream.getVideoTracks().length>0;
+
+  // ── Update existing tile ──
+  if(document.getElementById(tileId)){
+    const tile=document.getElementById(tileId);
+    let vid=tile.querySelector('video');
+    if(hasVideo){
+      if(!vid){
+        vid=document.createElement('video');
+        vid.autoplay=true;vid.playsInline=true;
+        vid.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+        tile.insertBefore(vid,tile.firstChild);
+        const av=tile.querySelector('.tile-av');if(av)av.style.display='none';
+      }
+      vid.srcObject=stream;
+    }
+    return;
+  }
+
+  // ── Create new tile ──
+  const tile=document.createElement('div');tile.className='vtile';tile.id=tileId;tile.style.position='relative';
+  tile.innerHTML=`<div class="tile-av" style="${hasVideo?'display:none':''}"><div class="av-c" style="background:${rc('u'+username)}">${ini(dn)}</div></div>`
+    +`<div class="tlabel">${esc(dn)}</div>`;
+  if(hasVideo){
+    const vid=document.createElement('video');
+    vid.autoplay=true;vid.playsInline=true;
+    vid.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+    vid.srcObject=stream;
+    tile.insertBefore(vid,tile.firstChild);
+  }
+  tile.title='click to fullscreen';
+  tile.insertAdjacentHTML('beforeend','<div id="fsh-'+username+'" style="position:absolute;top:7px;right:9px;font-size:9px;color:rgba(200,200,208,0.4);pointer-events:none;letter-spacing:0.05em">⤢ fullscreen</div>');
+  tile.addEventListener('click',()=>toggleTileFullscreen(tile));
+  g.appendChild(tile);layout();updateVCCount();
+}
+
+function removePeerTile(username){
+  const t=document.getElementById('tile-'+username);if(t)t.remove();
+  if(_vc.audioNodes[username]){try{_vc.audioNodes[username].src.disconnect();}catch{} delete _vc.audioNodes[username];}
+  layout();updateVCCount();
+}
+
+function renderVCLobbyMember(username,dn){
+  const el=document.getElementById('vcLobbyMems');
+  if(document.getElementById('vcm-'+username))return;
+  const d=document.createElement('div');d.className='vc-lm-av has-tip';d.id='vcm-'+username;
+  d.style.background=rc('u'+username);d.innerHTML=ini(dn)+'<div class="tip">'+esc(dn)+'</div>';
+  el.appendChild(d);
+}
+
+// Speaking detection — Discord-style green border when talking
+function startSpeakDetect(tileId,stream,ctx){
+  if(!ctx||!stream||!stream.getAudioTracks().length)return;
+  try{
+    const src=ctx.createMediaStreamSource(stream);
+    const analyser=ctx.createAnalyser();
+    analyser.fftSize=512;
+    analyser.smoothingTimeConstant=0.15; // fast response, no lag
+    analyser.minDecibels=-85;
+    analyser.maxDecibels=-10;
+    src.connect(analyser);
+    const buf=new Uint8Array(analyser.frequencyBinCount);
+    let speaking=false;
+    let silenceFrames=0;
+    const SPEAK_THRESH=8;   // start speaking
+    const SILENCE_FRAMES=12; // ~200ms hold-off before clearing (prevents flickering)
+    const tick=()=>{
+      if(!_vc.inCall){src.disconnect();return;}
+      const tile=document.getElementById(tileId);
+      if(!tile){src.disconnect();return;}
+      analyser.getByteFrequencyData(buf);
+      // Focus on speech frequencies (300hz–3400hz)
+      const start=Math.floor(300/(ctx.sampleRate/analyser.fftSize));
+      const end=Math.floor(3400/(ctx.sampleRate/analyser.fftSize));
+      let sum=0;for(let i=start;i<end;i++)sum+=buf[i];
+      const vol=sum/(end-start);
+      if(vol>SPEAK_THRESH){
+        silenceFrames=0;
+        if(!speaking){speaking=true;tile.classList.add('speaking');}
+      }else{
+        silenceFrames++;
+        if(speaking&&silenceFrames>SILENCE_FRAMES){speaking=false;tile.classList.remove('speaking');}
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }catch(e){console.warn('speak detect:',e);}
+}
+
+function toggleTileFullscreen(tile){
+  const isFs=document.fullscreenElement||document.webkitFullscreenElement||document.mozFullScreenElement;
+  if(isFs){
+    (document.exitFullscreen||document.webkitExitFullscreen||document.mozCancelFullScreen||function(){}).call(document);
+  }else{
+    const req=tile.requestFullscreen||tile.webkitRequestFullscreen||tile.mozRequestFullScreen;
+    if(req)req.call(tile);
+  }
+}
+
+window.leaveVoice=async()=>{
+  if(_vc.inCall&&_channel)_channel.send('vc_leave',{username:CU.u,chan_id:_vc.chanId});
+  await leaveVoiceClean();
+  showView('welcome');
+};
+
+async function leaveVoiceClean(){
+  if(_vc._hb){clearInterval(_vc._hb);_vc._hb=null;}
+  if(CS&&_vc.chanId){
+    try{await supa.del('vc_presence?server_code=eq.'+CS.code+'&chan_id=eq.'+_vc.chanId+'&username=eq.'+CU.u);}catch{}
+  }
+  // Disconnect all Web Audio nodes
+  Object.values(_vc.audioNodes).forEach(n=>{try{n.src.disconnect();}catch{}});
+  _vc.audioNodes={};
+  if(_vc.audioCtx){try{_vc.audioCtx.close();}catch{} _vc.audioCtx=null;}
+  if(_vc.localStream){_vc.localStream.getTracks().forEach(t=>t.stop());_vc.localStream=null;}
+  Object.values(_vc.peers).forEach(pc=>{try{pc.close();}catch{}});
+  _vc.peers={};_vc.iceBuf={};_vc.inCall=false;
+  _vc.chanId=null;_vc.chanName=null;_vc.camOn=false;
+  document.getElementById('vgrid').innerHTML='';
+  document.getElementById('vgrid').style.display='none';
+  document.getElementById('vcbar').style.display='none';
+  document.getElementById('vcLobby').style.display='flex';
+  document.getElementById('vcLobbyMems').innerHTML='';
+}
+
+window.toggleMic=()=>{
+  _vc.micOn=!_vc.micOn;
+  if(_vc.localStream)_vc.localStream.getAudioTracks().forEach(t=>t.enabled=_vc.micOn);
+  updateCtrl();
+};
+
+window.toggleCam=()=>{
+  if(!_vc.inCall||!_vc.localStream)return;
+  const vt=_vc.localStream.getVideoTracks();
+  if(!vt.length){showToast('no camera available');return;}
+  _vc.camOn=!_vc.camOn;
+  vt.forEach(t=>t.enabled=_vc.camOn);
+  const myTile=document.getElementById('tile-me');
+  if(myTile){
+    const vid=myTile.querySelector('video');
+    const av=myTile.querySelector('.tile-av');
+    if(vid)vid.style.display=_vc.camOn?'':'none';
+    if(av)av.style.display=_vc.camOn?'none':'';
+  }
+  showToast(_vc.camOn?'camera on':'camera off');
+  updateCtrl();
+};
+
+function updateCtrl(){
+  const mb=document.getElementById('micBtn'),cb=document.getElementById('camBtn');
+  if(mb){mb.innerHTML=_vc.micOn?'&#9679;':'&#9711;';mb.className='cbtn'+(_vc.micOn?'':' off');}
+  if(cb){cb.innerHTML='&#9646;&#9646;';cb.className='cbtn'+(_vc.camOn?'':' off');}
+}
+
+function updateVCCount(){
+  const el=document.getElementById('vcCount');if(!el)return;
+  const n=document.getElementById('vgrid')?.children.length||0;
+  el.textContent=n?n+' in channel':'';
+}
+
+function setVCStatus(msg,color){
+  const t=document.getElementById('vcStatusTxt'),d=document.getElementById('vcStatusDot');
+  if(t)t.textContent=msg;if(d)d.className='status-dot '+color;
+}
+
+function layout(){
+  const g=document.getElementById('vgrid');if(!g)return;const n=g.children.length;
+  g.style.maxWidth='';g.style.margin='0';
+  if(n<=1){g.style.gridTemplateColumns='1fr';g.style.gridTemplateRows='1fr';}
+  else if(n===2){g.style.gridTemplateColumns='1fr 1fr';g.style.gridTemplateRows='1fr';}
+  else if(n<=4){g.style.gridTemplateColumns='1fr 1fr';g.style.gridTemplateRows='1fr 1fr';}
+  else{g.style.gridTemplateColumns='repeat(3,1fr)';g.style.gridTemplateRows='';}
+}
 
 // ═══════════════════════════════════
 //  MODERATION
 // ═══════════════════════════════════
 function renderMyRole(){
-  const srv=CS;if(!srv)return;
-  const role=getRole(srv,CU.u);
+  const srv=CS;if(!srv)return;const role=srv.myRole||'member';
   const badge=document.getElementById('myRole');badge.textContent=roleLbl(role);badge.className='role-badge '+roleCls(role);
-  const canMod=role==='owner'||role==='admin'||role==='op';
-  document.getElementById('manageBtn').style.display=canMod?'':'none';
-  const canAdd=role==='owner'||role==='admin';
-  document.getElementById('addTxtBtn').style.display=canAdd?'':'none';
-  document.getElementById('addVcBtn').style.display=canAdd?'':'none';
+  document.getElementById('manageBtn').style.display=roleRank(role)>=2?'':'none';
+  document.getElementById('addTxtBtn').style.display=roleRank(role)>=3?'':'none';
+  document.getElementById('addVcBtn').style.display=roleRank(role)>=3?'':'none';
 }
-
-window.showModPanel=()=>{
+window.showModPanel=async()=>{
   const srv=CS;if(!srv)return;
-  const myRole=getRole(srv,CU.u);
-  const md=getModData(srv.code);
-  document.getElementById('modSub').textContent='your role: '+myRole;
-  const list=document.getElementById('modList');list.innerHTML='';
-  const allUsers=new Set([CU.u,...Object.keys(srv.peers).map(pid=>srv.peers[pid].username).filter(Boolean),...Object.keys(md.roles||{})]);
-  allUsers.forEach(uname=>{
-    const role=(md.roles&&md.roles[uname])||'member';
-    const pid=Object.keys(srv.peers).find(k=>srv.peers[k].username===uname);
-    const dn=uname===CU.u?CU.dn:(pid?srv.peers[pid].name:uname);
-    const banned=isBanned(srv.code,uname);const restricted=isRestricted(srv.code,uname);
-    const isMe=uname===CU.u;const canMod=!isMe&&roleRank(myRole)>roleRank(role);
+  document.getElementById('modSub').textContent='your role: '+(srv.myRole||'member');
+  const list=document.getElementById('modList');list.innerHTML='<div style="font-size:11px;color:#3a3a4a">loading...</div>';
+  document.getElementById('modModal').classList.add('show');
+  const [roles,bans]=await Promise.all([
+    supa.get('roles?server_code=eq.'+srv.code+'&select=*'),
+    supa.get('bans?server_code=eq.'+srv.code+'&select=*')
+  ]);
+  const banMap={};(bans||[]).forEach(b=>{banMap[b.username]=b});
+  list.innerHTML='';
+  (roles||[]).forEach(r=>{
+    const uname=r.username,role=r.role,dn=uname;
+    const ban=banMap[uname];
+    const banned=ban&&(ban.ban_type==='perm'||(ban.ban_type==='temp'&&new Date(ban.until)>new Date()));
+    const isMe=uname===CU.u,myRole=srv.myRole||'member',canMod=!isMe&&roleRank(myRole)>roleRank(role);
     const row=document.createElement('div');row.className='member-row';
     let acts='';
     if(canMod){
       if(!banned){
-        if((myRole==='owner'||myRole==='admin')&&role!=='admin')acts+=`<button class="sm-btn" onclick="doMod('set-role','${uname}','admin')">admin</button>`;
-        if(role!=='op')acts+=`<button class="sm-btn" onclick="doMod('set-role','${uname}','op')">op</button>`;
-        if(role!=='member')acts+=`<button class="sm-btn" onclick="doMod('set-role','${uname}','member')">demote</button>`;
-        if(!restricted)acts+=`<button class="sm-btn" onclick="doMod('restrict','${uname}')">restrict</button>`;
-        else acts+=`<button class="sm-btn" onclick="doMod('unrestrict','${uname}')">unrestrict</button>`;
-        acts+=`<button class="sm-btn red" onclick="doMod('temp-ban','${uname}')">temp ban</button>`;
-        acts+=`<button class="sm-btn red" onclick="doMod('perm-ban','${uname}')">perm ban</button>`;
-      }else{acts+=`<button class="sm-btn" onclick="doMod('unban','${uname}')">unban</button>`}
+        if(roleRank(myRole)>=3&&role!=='admin')acts+='<button class="sm-btn" onclick="doMod(&quot;set-role&quot;,&quot;'+uname+'&quot;,&quot;admin&quot;)">admin</button>';
+        if(role!=='op')acts+='<button class="sm-btn" onclick="doMod(&quot;set-role&quot;,&quot;'+uname+'&quot;,&quot;op&quot;)">op</button>';
+        if(role!=='member')acts+='<button class="sm-btn" onclick="doMod(&quot;set-role&quot;,&quot;'+uname+'&quot;,&quot;member&quot;)">demote</button>';
+        acts+='<button class="sm-btn red" onclick="doMod(&quot;perm-ban&quot;,&quot;'+ uname +'&quot;)">perm ban</button>';
+        acts+='<button class="sm-btn red" onclick="doMod(&quot;temp-ban&quot;,&quot;'+ uname +'&quot;)">temp ban</button>';
+      }else acts+='<button class="sm-btn" onclick="doMod(&quot;unban&quot;,&quot;'+ uname +'&quot;)">unban</button>';
     }
-    row.innerHTML=`<div class="mav" style="background:${rc('u'+uname)}">${ini(dn)}</div><div class="minfo"><div class="mname">${esc(dn)}${isMe?' (you)':''}</div><div class="mrole ${roleCls(role)}">${roleLbl(role)}${banned?' · banned':''}${restricted?' · restricted':''}</div></div><div class="macts">${acts}</div>`;
+    row.innerHTML='<div class="mav" style="background:'+rc('u'+uname)+'">'+ini(dn)+'</div>'
+      +'<div class="minfo"><div class="mname">'+esc(dn)+(isMe?' (you)':'')+'</div>'
+      +'<div class="mrole '+roleCls(role)+'">'+roleLbl(role)+(banned?' · banned':'')+'</div></div>'
+      +'<div class="macts">'+acts+'</div>';
     list.appendChild(row);
   });
-  document.getElementById('modModal').classList.add('show');
 };
-
-window.doMod=(action,targetU,extra)=>{
+window.doMod=async(action,targetU,extra)=>{
   const srv=CS;if(!srv)return;
-  const md=getModData(srv.code);
-  if(action==='set-role'){if(!md.roles)md.roles={};md.roles[targetU]=extra;saveMod(srv.code,md);showToast(targetU+' is now '+extra)}
-  else if(action==='perm-ban'){if(!confirm('Permanently ban '+targetU+'?'))return;if(!md.bans)md.bans={};md.bans[targetU]={type:'perm'};saveMod(srv.code,md);showToast(targetU+' banned')}
-  else if(action==='temp-ban'){pendingTB=targetU;document.getElementById('tbDur').value='';document.getElementById('tbErr').textContent='';document.getElementById('tempBanModal').classList.add('show');return}
-  else if(action==='unban'){if(md.bans)delete md.bans[targetU];saveMod(srv.code,md);showToast(targetU+' unbanned')}
-  else if(action==='restrict'){if(!md.restricted)md.restricted=[];if(!md.restricted.includes(targetU))md.restricted.push(targetU);saveMod(srv.code,md);showToast(targetU+' restricted')}
-  else if(action==='unrestrict'){if(md.restricted)md.restricted=md.restricted.filter(x=>x!==targetU);saveMod(srv.code,md);showToast(targetU+' unrestricted')}
-  if(srv.sendMod)srv.sendMod({action,target:targetU,extra});
-  closeModals();renderSidebar();renderMyRole();updateInputBar();
+  if(action==='set-role'){
+    await supa.patch('roles?server_code=eq.'+srv.code+'&username=eq.'+targetU,{role:extra});
+    showToast(targetU+' is now '+extra);
+    if(_channel)_channel.send('update_role',{username:targetU,role:extra});
+  }else if(action==='perm-ban'){
+    if(!confirm('Permanently ban '+targetU+'?'))return;
+    const existing=await supa.get('bans?server_code=eq.'+srv.code+'&username=eq.'+targetU+'&select=*');
+    if(existing&&existing.length)await supa.patch('bans?server_code=eq.'+srv.code+'&username=eq.'+targetU,{ban_type:'perm'});
+    else await supa.post('bans',{server_code:srv.code,username:targetU,ban_type:'perm'});
+    showToast(targetU+' banned');
+    if(_channel)_channel.send('ban',{username:targetU});
+  }else if(action==='temp-ban'){
+    pendingTB=targetU;document.getElementById('tbDur').value='';document.getElementById('tbErr').textContent='';document.getElementById('tempBanModal').classList.add('show');return;
+  }else if(action==='unban'){
+    await supa.del('bans?server_code=eq.'+srv.code+'&username=eq.'+targetU);
+    showToast(targetU+' unbanned');
+  }else if(action==='restrict'){
+    await supa.patch('roles?server_code=eq.'+srv.code+'&username=eq.'+targetU,{role:'restricted'});
+    showToast(targetU+' restricted');
+    if(_channel)_channel.send('update_role',{username:targetU,role:'restricted'});
+  }
+  closeModals();
 };
-
-function applyModData(srv,d){
-  const md=getModData(srv.code);
-  if(d.action==='set-role'){if(!md.roles)md.roles={};md.roles[d.target]=d.extra}
-  else if(d.action==='perm-ban'){if(!md.bans)md.bans={};md.bans[d.target]={type:'perm'}}
-  else if(d.action==='temp-ban'){if(!md.bans)md.bans={};md.bans[d.target]={type:'temp',until:d.until}}
-  else if(d.action==='unban'){if(md.bans)delete md.bans[d.target]}
-  else if(d.action==='restrict'){if(!md.restricted)md.restricted=[];if(!md.restricted.includes(d.target))md.restricted.push(d.target)}
-  else if(d.action==='unrestrict'){if(md.restricted)md.restricted=md.restricted.filter(x=>x!==d.target)}
-  saveMod(srv.code,md);
-  if(d.target===CU.u&&(d.action==='perm-ban'||d.action==='temp-ban')){showView('banned');document.getElementById('bannedSub').textContent='you have been banned.'}
-}
-
-window.confirmTempBan=()=>{
+window.confirmTempBan=async()=>{
   const mins=parseInt(document.getElementById('tbDur').value)||0;
   if(mins<1){document.getElementById('tbErr').textContent='> enter minutes > 0';return}
-  const srv=CS;if(!srv||!pendingTB)return;
-  const md=getModData(srv.code);if(!md.bans)md.bans={};
-  const until=Date.now()+mins*60000;md.bans[pendingTB]={type:'temp',until};saveMod(srv.code,md);
-  if(srv.sendMod)srv.sendMod({action:'temp-ban',target:pendingTB,until});
+  if(!pendingTB||!CS)return;
+  const until=new Date(Date.now()+mins*60000).toISOString();
+  const existing=await supa.get('bans?server_code=eq.'+CS.code+'&username=eq.'+pendingTB+'&select=*');
+  if(existing&&existing.length)await supa.patch('bans?server_code=eq.'+CS.code+'&username=eq.'+pendingTB,{ban_type:'temp',until});
+  else await supa.post('bans',{server_code:CS.code,username:pendingTB,ban_type:'temp',until});
+  if(_channel)_channel.send('ban',{username:pendingTB});
   showToast(pendingTB+' temp banned for '+mins+' min');closeModals();pendingTB=null;
 };
-
 function updateInputBar(){
   const srv=CS;if(!srv)return;
-  const banned=isBanned(srv.code,CU.u);const restricted=isRestricted(srv.code,CU.u);
-  document.getElementById('restrictBar').style.display=(banned||restricted)?'block':'none';
-  document.getElementById('inputWrap').style.display=(banned||restricted)?'none':'flex';
+  const restricted=roleRank(srv.myRole||'member')<=0;
+  document.getElementById('restrictBar').style.display=restricted?'block':'none';
+  document.getElementById('inputWrap').style.display=restricted?'none':'flex';
 }
 
 // ═══════════════════════════════════
-//  ADD CHANNEL
+//  CHANNELS
 // ═══════════════════════════════════
 window.openAddChan=type=>{
   const srv=CS;if(!srv)return;
-  const role=getRole(srv,CU.u);
-  if(role!=='owner'&&role!=='admin'){showToast('only owner or admin can add channels');return}
-  newChanType=type;selChanType(type);document.getElementById('chanNameIn').value='';document.getElementById('addChanModal').classList.add('show');setTimeout(()=>document.getElementById('chanNameIn').focus(),50);
+  if(roleRank(srv.myRole||'member')<3){showToast('only owner or admin can add channels');return}
+  newChanType=type;newChanPrivate=false;selChanType(type);
+  document.getElementById('chanNameIn').value='';document.getElementById('privUsersIn').value='';
+  document.getElementById('privTrack').className='priv-track';document.getElementById('privLbl').textContent='public channel';
+  document.getElementById('privUsersWrap').style.display='none';
+  document.getElementById('addChanModal').classList.add('show');
+  setTimeout(()=>document.getElementById('chanNameIn').focus(),50);
+};
+window.togglePrivChan=()=>{
+  newChanPrivate=!newChanPrivate;
+  document.getElementById('privTrack').className='priv-track'+(newChanPrivate?' on':'');
+  document.getElementById('privLbl').textContent=newChanPrivate?'private channel':'public channel';
+  document.getElementById('privUsersWrap').style.display=newChanPrivate?'block':'none';
 };
 window.selChanType=t=>{newChanType=t;document.getElementById('mt-text').className='mt-btn'+(t==='text'?' sel':'');document.getElementById('mt-voice').className='mt-btn'+(t==='voice'?' sel':'')};
-window.confirmAddChan=()=>{
-  const srv=CS;if(!srv)return;
-  const name=document.getElementById('chanNameIn').value.trim();if(!name)return;
+window.confirmAddChan=async()=>{
+  const srv=CS;if(!srv)return;const name=document.getElementById('chanNameIn').value.trim();if(!name)return;
   const id=(newChanType==='text'?'tc-':'vc-')+Date.now();
-  if(newChanType==='text'){srv.channels.text.push({id,name});srv.chanMsgs[id]=[];srv.chanUnread[id]=0}
-  else{srv.channels.voice.push({id,name});srv.vcMembers[id]=new Set()}
-  saveServerMeta(srv);
-  if(srv.sendMeta)srv.sendMeta({type:'new-chan',ct:newChanType,cid:id,cn:name});
+  let allowed=null;
+  if(newChanPrivate&&newChanType==='text'){const raw=document.getElementById('privUsersIn').value;allowed=[CU.u,...raw.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean)]}
+  const channels=JSON.parse(JSON.stringify(srv.channels));
+  if(newChanType==='text'){const ch={id,name};if(allowed)ch.allowed=allowed;channels.text.push(ch);}
+  else channels.voice.push({id,name});
+  await supa.patch('servers?code=eq.'+srv.code,{channels:JSON.stringify(channels)});
+  srv.channels=channels;if(_channel)_channel.send('update_channels',{channels});
   closeModals();renderSidebar();
 };
+window.deleteChannel=async(chanId,type)=>{
+  const srv=CS;if(!srv)return;
+  if(roleRank(srv.myRole||'member')<3){showToast('only admins can delete channels');return}
+  const channels=JSON.parse(JSON.stringify(srv.channels));
+  if(type==='text')channels.text=channels.text.filter(c=>c.id!==chanId);
+  else channels.voice=channels.voice.filter(c=>c.id!==chanId);
+  await supa.patch('servers?code=eq.'+srv.code,{channels:JSON.stringify(channels)});
+  srv.channels=channels;if(_channel)_channel.send('update_channels',{channels});
+  if(srv.activeChan===chanId){srv.activeChan=null;srv.activeChanType=null;showView('welcome')}
+  renderSidebar();showToast('channel deleted');
+};
 
 // ═══════════════════════════════════
-//  CONTROLS
+//  ONLINE USERS PANEL
 // ═══════════════════════════════════
-window.toggleMic=()=>{
-  const srv=CS;if(!srv)return;
-  srv.micOn=!srv.micOn;if(srv.localStream)srv.localStream.getAudioTracks().forEach(t=>t.enabled=srv.micOn);
-  if(srv.sendCamState)srv.sendCamState({micOn:srv.micOn,camOn:srv.camOn});updateCtrl();
-};
-window.toggleCam=()=>{
-  const srv=CS;if(!srv)return;
-  srv.camOn=!srv.camOn;if(srv.localStream)srv.localStream.getVideoTracks().forEach(t=>t.enabled=srv.camOn);
-  const v=document.getElementById('vid-me'),av=document.getElementById('av-me');
-  if(srv.camOn&&srv.localStream&&srv.localStream.getVideoTracks().length>0){v.style.display='block';v.srcObject=srv.localStream;if(av)av.style.display='none'}
-  else{if(v)v.style.display='none';if(av)av.style.display='flex'}
-  if(srv.sendCamState)srv.sendCamState({micOn:srv.micOn,camOn:srv.camOn});updateCtrl();
-};
-function updateCtrl(){
-  const srv=CS;if(!srv)return;
-  const mb=document.getElementById('micBtn'),cb=document.getElementById('camBtn');
-  mb.innerHTML=srv.micOn?'&#9679;':'&#9711;';mb.className='cbtn'+(srv.micOn?'':' off');
-  cb.innerHTML=srv.camOn?'&#9646;&#9646;':'&#9632;';cb.className='cbtn'+(srv.camOn?'':' off');
+const _onlineUsers={};
+function addOnlineUser(username,dn,isMe){
+  _onlineUsers[username]={dn:dn||username,isMe:!!isMe};
+  renderOnlinePanel();
 }
-function updateVCCount(){
-  const srv=CS;if(!srv)return;const el=document.getElementById('vcCount');if(!el)return;
-  if(srv.vcJoined){const n=1+[...(srv.vcMembers[srv.activeChan]||new Set())].length;el.textContent=n+' online'}
-  else{const m=[...(srv.vcMembers[srv.activeChan]||new Set())];el.textContent=m.length?m.length+' in channel':''}
+function removeOnlineUser(username){
+  delete _onlineUsers[username];
+  renderOnlinePanel();
+}
+function clearOnlinePanel(){
+  Object.keys(_onlineUsers).forEach(k=>delete _onlineUsers[k]);
+  renderOnlinePanel();
+}
+function renderOnlinePanel(){
+  const list=document.getElementById('onlineList');
+  const count=document.getElementById('onlineCount');
+  if(!list)return;
+  const entries=Object.entries(_onlineUsers).sort((a,b)=>{if(a[1].isMe)return -1;if(b[1].isMe)return 1;return(a[1].dn||'').localeCompare(b[1].dn||'')});
+  count.textContent=entries.length;
+  list.innerHTML='';
+  entries.forEach(([u,info])=>{
+    const row=document.createElement('div');row.className='online-row';
+    row.innerHTML=`<div class="online-av" style="background:${rc('u'+u)}">${ini(info.dn)}<div class="online-pulse"></div></div>`
+      +`<div class="online-name${info.isMe?' is-me':''}">${esc(info.dn)}${info.isMe?' (you)':''}</div>`;
+    list.appendChild(row);
+  });
 }
 
-window.leaveServer=()=>{
-  const srv=CS;if(!srv)return;
-  if(srv.room)try{srv.room.leave()}catch{}
-  if(srv.localStream)srv.localStream.getTracks().forEach(t=>t.stop());
-  srv.localStream=null;srv.peers={};srv.announced.clear();
+// ═══════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════
+window.leaveServer=async()=>{
+  // Clean up voice if active
+  if(_vc.inCall){
+    if(_channel)_channel.send('vc_leave',{username:CU.u,chan_id:_vc.chanId});
+    await leaveVoiceClean();
+  }
+  if(_channel){_channel.send('offline',{username:CU.u});_channel.close();_channel=null;}
+  if(window._onlineHB){clearInterval(window._onlineHB);window._onlineHB=null;}
+  clearOnlinePanel();
   CS=null;document.getElementById('app').style.display='none';
   document.getElementById('homeScreen').style.display='flex';renderHomeServers();
 };
-
 function buildSrvStrip(){
   const strip=document.getElementById('srvStrip');strip.innerHTML='';
   servers.forEach(srv=>{
-    const b=document.createElement('div');b.className='spill has-tip'+(CS===srv?' active':'');
-    b.style.cssText=`background:${rc(srv.code)};color:#fff;font-size:10px`;
-    b.innerHTML=ini(srv.name)+`<div class="tip">${esc(srv.name)}</div>`;
+    const b=document.createElement('div');b.className='spill has-tip'+(CS&&CS.code===srv.code?' active':'');
+    b.style.cssText='background:'+rc(srv.code)+';color:#fff;font-size:10px';
+    b.innerHTML=ini(srv.name)+'<div class="tip">'+esc(srv.name)+'</div>';
     b.onclick=()=>openServer(srv);strip.appendChild(b);
   });
   const add=document.createElement('div');add.className='spill add';add.textContent='+';add.onclick=()=>window.showCreateModal();strip.appendChild(add);
 }
-
 function showView(v){
   document.getElementById('welcomeView').style.display=v==='welcome'?'flex':'none';
   document.getElementById('textView').style.display=v==='text'?'flex':'none';
   document.getElementById('voiceView').style.display=v==='voice'?'flex':'none';
   document.getElementById('bannedView').style.display=v==='banned'?'flex':'none';
 }
-function layout(){
-  const g=document.getElementById('vgrid'),n=g.children.length;
-  if(n<=1){g.style.gridTemplateColumns='1fr';g.style.maxWidth='640px';g.style.margin='auto'}
-  else if(n===2){g.style.gridTemplateColumns='1fr 1fr';g.style.maxWidth='100%';g.style.margin='0'}
-  else{g.style.gridTemplateColumns='repeat(2,1fr)';g.style.maxWidth='100%';g.style.margin='0'}
-}
 
-// Right-click channel for bot settings
+// ═══════════════════════════════════
+//  RIGHT-CLICK CHANNEL MENU
+// ═══════════════════════════════════
+const chanCtxMenu=document.createElement('div');
+chanCtxMenu.id='chanCtxMenu';
+chanCtxMenu.style.cssText='position:fixed;background:#111118;border:1px solid #222232;border-radius:9px;z-index:200;min-width:160px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.7);display:none';
+document.body.appendChild(chanCtxMenu);
+document.addEventListener('click',()=>{chanCtxMenu.style.display='none'});
+document.addEventListener('contextmenu',()=>{chanCtxMenu.style.display='none'});
+function showChanCtx(e,chanId,type){
+  e.preventDefault();e.stopPropagation();const srv=CS;if(!srv)return;
+  chanCtxMenu.innerHTML='';
+  const canOp=roleRank(srv.myRole||'member')>=2,canAdmin=roleRank(srv.myRole||'member')>=3;
+  if(canAdmin){
+    const di=document.createElement('div');di.style.cssText='padding:9px 14px;font-size:11px;color:#e07070;cursor:pointer;transition:background 0.1s;font-family:Courier New,monospace';
+    di.textContent='🗑 delete channel';di.onmouseenter=()=>di.style.background='#2a1515';di.onmouseleave=()=>di.style.background='';
+    di.onclick=()=>{chanCtxMenu.style.display='none';deleteChannel(chanId,type)};chanCtxMenu.appendChild(di);
+  }
+  if(!chanCtxMenu.children.length)return;
+  chanCtxMenu.style.display='block';
+  chanCtxMenu.style.left=Math.min(e.clientX,window.innerWidth-180)+'px';
+  chanCtxMenu.style.top=Math.min(e.clientY,window.innerHeight-80)+'px';
+}
 document.getElementById('txtChanList').addEventListener('contextmenu',e=>{
-  e.preventDefault();const ch=e.target.closest('.ch');if(!ch)return;
-  const srv=CS;if(!srv)return;const role=getRole(srv,CU.u);
-  if(role!=='owner'&&role!=='admin'&&role!=='op')return;
+  e.preventDefault();const ch=e.target.closest('.ch');if(!ch)return;const srv=CS;if(!srv)return;
+  const visible=(srv.channels?.text||[]).filter(c=>canAccessChan(srv,c));
   const idx=Array.from(ch.parentNode.children).indexOf(ch);
-  const chanId=srv.channels.text[idx]?.id;if(chanId)window.openBotModal(chanId);
+  const chanId=visible[idx]?.id;if(chanId)showChanCtx(e,chanId,'text');
+});
+document.getElementById('vcChanList').addEventListener('contextmenu',e=>{
+  e.preventDefault();const ch=e.target.closest('.ch');if(!ch)return;const srv=CS;if(!srv)return;
+  const idx=Array.from(ch.parentNode.children).indexOf(ch);
+  const chanId=(srv.channels?.voice||[])[idx]?.id;if(chanId)showChanCtx(e,chanId,'voice');
 });
 
-// Keyboard shortcuts
+// ═══════════════════════════════════
+//  KEYBOARD SHORTCUTS
+// ═══════════════════════════════════
 document.getElementById('srvNameIn').addEventListener('keydown',e=>{if(e.key==='Enter')window.createServer()});
 document.getElementById('joinCodeIn').addEventListener('keydown',e=>{if(e.key==='Enter')window.doJoinServer()});
 document.getElementById('chanNameIn').addEventListener('keydown',e=>{if(e.key==='Enter')window.confirmAddChan()});
@@ -1197,11 +1806,322 @@ document.getElementById('regPass').addEventListener('keydown',e=>{if(e.key==='En
 document.getElementById('regPass2').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('regDisplay').focus()});
 document.getElementById('regDisplay').addEventListener('keydown',e=>{if(e.key==='Enter')window.doRegister()});
 document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
+document.getElementById('txtInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendText()});
 
-// Init — restore session
-(()=>{
-  try{const s=sessionStorage.getItem('cc_s');if(s){CU=JSON.parse(s);if(CU?.u)enterHome();else showLoginF()}}catch{showLoginF()}
+// Clean up vc_presence if tab/window closes
+window.addEventListener('beforeunload',()=>{
+  // Best-effort cleanup on tab close — pg_cron cleans up any ghosts within 45s anyway
+  if(_vc.inCall&&CS&&_vc.chanId){
+    try{supa.del('vc_presence?server_code=eq.'+CS.code+'&chan_id=eq.'+_vc.chanId+'&username=eq.'+CU.u);}catch{}
+  }
+  if(CS&&CU){
+    try{supa.del('presence?server_code=eq.'+CS.code+'&username=eq.'+CU.u);}catch{}
+  }
+});
+
+// ═══════════════════════════════════════════
+//  MOD SYSTEM
+// ═══════════════════════════════════════════
+
+// CheatChat Mod API — available as `CheatChat` inside every mod
+window.CheatChat = {
+  // injectCSS(cssString) — injects a <style> tag. Call once per mod.
+  // The mod manager tracks which style tags belong to which mod automatically.
+  injectCSS: null, // set per-activation (see _runMod)
+  removeCSS: null,
+  toast: (msg) => { showToast(msg); },
+  getUser: () => CU ? { username: CU.u, display: CU.dn } : null,
+};
+
+const _modStore = 'cc_mods_v2';
+let _mods = {}; // id -> { id, name, version, description, code, active }
+let _modStyleEls = {}; // id -> [styleEl, ...]
+
+function _parseMeta(code) {
+  const get = (tag) => (code.match(new RegExp('@' + tag + '\\s+(.+)')) || [])[1]?.trim() || '';
+  return {
+    name:        get('name')        || 'unnamed mod',
+    version:     get('version')     || '1.0',
+    description: get('description') || '',
+  };
+}
+
+function _saveMods() {
+  const out = {};
+  for (const [id, m] of Object.entries(_mods)) {
+    out[id] = { id: m.id, name: m.name, version: m.version, description: m.description, code: m.code, active: m.active };
+  }
+  try { localStorage.setItem(_modStore, JSON.stringify(out)); } catch(e) {}
+}
+
+function _loadModFromCode(code, filename) {
+  const meta = _parseMeta(code);
+  const id = 'mod__' + filename.replace(/[^a-zA-Z0-9]/g, '_');
+  _mods[id] = { id, name: meta.name, version: meta.version, description: meta.description, code, active: false };
+  _saveMods();
+  _renderModsList();
+  showToast('loaded: ' + meta.name);
+}
+
+function _activateMod(id) {
+  const mod = _mods[id];
+  if (!mod) return;
+
+  // Remove any previous style elements for this mod
+  _deactivateModStyles(id);
+  _modStyleEls[id] = [];
+
+  // Build a scoped CheatChat API for this mod that tracks its style els
+  const api = {
+    injectCSS(css) {
+      const el = document.createElement('style');
+      el.setAttribute('data-mod-id', id);
+      el.textContent = css;
+      document.head.appendChild(el);
+      _modStyleEls[id].push(el);
+    },
+    removeCSS() {
+      _deactivateModStyles(id);
+    },
+    toast(msg) { showToast(msg); },
+    getUser() { return CU ? { username: CU.u, display: CU.dn } : null; },
+  };
+
+  // Run mod via blob URL + script tag so template literals, imports etc all work
+  try {
+    // Wrap code so `CheatChat` refers to our api object
+    const wrapped = `(function(CheatChat){\n${mod.code}\n})(window.__modAPI__)`;
+    window.__modAPI__ = api;
+    const blob = new Blob([wrapped], { type: 'application/javascript' });
+    const url = URL.createObjectURL(blob);
+    const script = document.createElement('script');
+    script.src = url;
+    script.onload = () => { URL.revokeObjectURL(url); delete window.__modAPI__; };
+    script.onerror = (e) => { showToast('mod error — check console'); console.error('Mod load error:', e); URL.revokeObjectURL(url); delete window.__modAPI__; };
+    document.head.appendChild(script);
+    mod.active = true;
+    _saveMods();
+    _renderModsList();
+    showToast(mod.name + ' on');
+  } catch(e) {
+    showToast('mod error: ' + e.message);
+    console.error('Mod activation error:', e);
+  }
+}
+
+function _deactivateModStyles(id) {
+  (_modStyleEls[id] || []).forEach(el => el.remove());
+  _modStyleEls[id] = [];
+  // Also catch any stragglers
+  document.querySelectorAll('[data-mod-id="' + id + '"]').forEach(el => el.remove());
+}
+
+function _deactivateMod(id) {
+  const mod = _mods[id];
+  if (!mod) return;
+  _deactivateModStyles(id);
+  mod.active = false;
+  _saveMods();
+  _renderModsList();
+  showToast(mod.name + ' off');
+}
+
+function _removeMod(id) {
+  _deactivateMod(id);
+  delete _mods[id];
+  delete _modStyleEls[id];
+  _saveMods();
+  _renderModsList();
+  showToast('mod removed');
+}
+
+function _toggleMod(id) {
+  const mod = _mods[id];
+  if (!mod) return;
+  if (mod.active) _deactivateMod(id);
+  else _activateMod(id);
+}
+
+function _renderModsList() {
+  const list = document.getElementById('modsList');
+  const none = document.getElementById('noModsMsg');
+  if (!list) return;
+  const mods = Object.values(_mods);
+  none.style.display = mods.length ? 'none' : 'block';
+  list.innerHTML = '';
+  mods.forEach(mod => {
+    const row = document.createElement('div');
+    row.style.cssText = `background:#0d0d12;border:1px solid ${mod.active ? '#3a2a6a' : '#1a1a28'};border-radius:9px;padding:10px 12px;display:flex;align-items:center;gap:9px`;
+    const nameColor = mod.active ? '#b8acff' : '#c8c8d0';
+    row.innerHTML = `
+      <div style="flex:1;min-width:0">
+        <div style="font-size:11px;font-weight:700;color:${nameColor};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+          ${esc(mod.name)} <span style="font-size:9px;color:#3a3a4a;font-weight:400">v${esc(mod.version)}</span>
+        </div>
+        ${mod.description ? `<div style="font-size:10px;color:#4a4a5a;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(mod.description)}</div>` : ''}
+      </div>
+      <button style="background:none;border:1px solid #2a1515;border-radius:5px;color:#905050;font-size:10px;font-family:'Courier New',monospace;padding:2px 7px;cursor:pointer" onclick="_removeMod('${mod.id}')">✕</button>
+      <button style="background:${mod.active ? 'linear-gradient(135deg,#7c6af7,#6a58e0)' : 'none'};border:1px solid ${mod.active ? 'transparent' : '#2a2a4a'};border-radius:5px;color:${mod.active ? '#fff' : '#5a5a6a'};font-size:10px;font-family:'Courier New',monospace;padding:3px 12px;cursor:pointer;min-width:40px;transition:all 0.15s" onclick="_toggleMod('${mod.id}')">${mod.active ? 'on' : 'off'}</button>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function showModsModal() {
+  _renderModsList();
+  document.getElementById('modsModal').classList.add('show');
+}
+
+function handleModFileInput(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (!file.name.endsWith('.js')) { showToast('please select a .js file'); return; }
+  const reader = new FileReader();
+  reader.onload = e => _loadModFromCode(e.target.result, file.name);
+  reader.readAsText(file);
+  input.value = '';
+}
+
+function handleModDrop(e) {
+  e.preventDefault();
+  document.getElementById('modDropZone').style.borderColor = '#252535';
+  const file = e.dataTransfer.files[0];
+  if (!file) return;
+  if (!file.name.endsWith('.js')) { showToast('drop a .js mod file'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => _loadModFromCode(ev.target.result, file.name);
+  reader.readAsText(file);
+}
+
+// ── Built-in example mods ──────────────────────────────
+const _builtinMods = {
+bubble_msgs: `// ==UserScript==
+// @name        Bubble Messages
+// @version     1.0
+// @description iMessage-style speech bubbles for chat messages
+// ==UserScript==
+
+CheatChat.injectCSS(\`
+  .tmsg { align-items: flex-start !important; }
+  .tmsg-body {
+    background: #1a1630;
+    border: 1px solid #2a2245;
+    border-radius: 4px 14px 14px 14px;
+    padding: 7px 12px;
+    max-width: 78%;
+    display: inline-block;
+  }
+  .tmsg-text { color: #d8d0f8 !important; }
+  .tmsg:hover { background: transparent !important; }
+  .tmsg:hover .tmsg-body { background: #1f1a38; border-color: #3a3060; }
+  @keyframes bubblePop {
+    0% { transform: scale(0.85); opacity: 0; }
+    65% { transform: scale(1.04); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .tmsg-body { animation: bubblePop 0.2s cubic-bezier(.22,.68,0,1.2) both; }
+\`);
+CheatChat.toast('Bubble Messages on');
+`,
+
+retro_terminal: `// ==UserScript==
+// @name        Retro Terminal
+// @version     1.0
+// @description Full green CRT terminal aesthetic
+// ==UserScript==
+
+CheatChat.injectCSS(\`
+  body { background: #000800 !important; color: #00ff41 !important; }
+  body::after {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px);
+  }
+  @keyframes crtFlicker { 0%,97%,100%{opacity:1} 98%{opacity:0.91} 99%{opacity:0.97} }
+  #app, #homeScreen, #authScreen { animation: crtFlicker 9s infinite; position: relative; z-index: 1; }
+  .sidebar, .main, #app, #homeScreen .home-main, .home-sb, .srv-strip { background: #000800 !important; }
+  .auth-card, .modal, .sh, .sb-footer, .view-hdr, .input-wrap, .vcbar, .status-bar { background: #000e00 !important; border-color: #004d10 !important; }
+  .auth-wrap { background: #000800 !important; }
+  .home-logo, .auth-logo, .sh-name, .me-name, .tmsg-name, .ch { color: #00ff41 !important; }
+  .home-logo span, .auth-logo span { color: #00ff41 !important; text-shadow: 0 0 10px #00ff41 !important; }
+  @keyframes termGlow { 0%,100%{text-shadow:0 0 6px #00ff41} 50%{text-shadow:0 0 16px #00ff41} }
+  .home-logo, .auth-logo { animation: termGlow 3s ease-in-out infinite !important; }
+  .tmsg-text { color: #00cc33 !important; }
+  .tmsg-time { color: #005514 !important; }
+  .ch.active { color: #00ff41 !important; background: #001a00 !important; }
+  .ch:hover { color: #00ff41 !important; background: #000f00 !important; }
+  .ch-icon { color: #004d10 !important; }
+  .ch.active .ch-icon { color: #00ff41 !important; }
+  .sec { color: #004d10 !important; }
+  .tinput, .fi, .mi { background: #000e00 !important; border-color: #004d10 !important; color: #00ff41 !important; }
+  .tinput:focus, .fi:focus, .mi:focus { border-color: #00ff41 !important; box-shadow: 0 0 0 3px rgba(0,255,65,0.12) !important; }
+  .tinput::placeholder, .fi::placeholder, .mi::placeholder { color: #003a0c !important; }
+  .tsend, .abtn, .m-ok, .hbtn.prim, .join-vc-btn { background: #003a0c !important; border: 1px solid #00ff41 !important; color: #00ff41 !important; box-shadow: 0 0 10px rgba(0,255,65,0.2) !important; }
+  .tsend:hover, .abtn:hover, .m-ok:hover, .hbtn.prim:hover { background: #004d10 !important; box-shadow: 0 0 18px rgba(0,255,65,0.45) !important; }
+  .hbtn, .aghost, .m-cancel { background: none !important; border-color: #004d10 !important; color: #009922 !important; }
+  .hbtn:hover, .aghost:hover, .m-cancel:hover { border-color: #00ff41 !important; color: #00ff41 !important; background: #000f00 !important; }
+  .spill { border-radius: 4px !important; border-color: #004d10 !important; }
+  .spill.active, .spill:hover { border-color: #00ff41 !important; box-shadow: 0 0 10px rgba(0,255,65,0.3) !important; }
+  .spill.add { color: #00ff41 !important; }
+  .tmsg:hover { background: #000f00 !important; }
+  .sysmsg { color: #004d10 !important; }
+  .mention { background: rgba(0,255,65,0.12) !important; color: #00ff41 !important; }
+  .ubar { background: #000e00 !important; border-color: #004d10 !important; }
+  .ubar-n { color: #00cc33 !important; }
+  .srow { background: #000e00 !important; border-color: #003a0c !important; }
+  .srow:hover { border-color: #00ff41 !important; background: #000f00 !important; }
+  .toast { background: #000e00 !important; border-color: #00ff41 !important; color: #00ff41 !important; }
+  ::-webkit-scrollbar-thumb { background: #004d10 !important; }
+  .ch-badge { background: #00ff41 !important; color: #000800 !important; }
+  .online-pulse { background: #00ff41 !important; }
+  .online-name { color: #009922 !important; }
+  .online-name.is-me { color: #00ff41 !important; }
+  .rb-owner, .rb-admin, .rb-op, .rb-member { background: #000e00 !important; color: #00cc33 !important; border-color: #004d10 !important; }
+\`);
+CheatChat.toast('RETRO TERMINAL ONLINE');
+`
+};
+
+function downloadBuiltinMod(key) {
+  const code = _builtinMods[key];
+  if (!code) return;
+  const fname = key.replace(/_/g, '-') + '.js';
+  const blob = new Blob([code], { type: 'text/javascript' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// Restore saved mods on load
+(function _initMods() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(_modStore) || '{}');
+    for (const m of Object.values(saved)) {
+      _mods[m.id] = { ...m };
+    }
+    // Re-activate mods that were on
+    for (const m of Object.values(_mods)) {
+      if (m.active) {
+        m.active = false; // reset so _activateMod can set it
+        _activateMod(m.id);
+      }
+    }
+  } catch(e) { console.warn('Mod restore error:', e); }
 })();
+
+// ═══════════════════════════════════════════
+//  END MOD SYSTEM
+// ═══════════════════════════════════════════
+
+// INIT
+(async()=>{try{const s=sessionStorage.getItem('cc_s');if(s){CU=JSON.parse(s);if(CU?.u){
+  // Re-fetch servers from cloud on reload
+  try{const rows=await supa.get('users?username=eq.'+encodeURIComponent(CU.u)+'&select=servers');
+    if(rows&&rows.length)servers=rows[0].servers?JSON.parse(rows[0].servers):[];
+  }catch{servers=LS.get('cc_srvs_'+CU.u)||[]}
+  enterHome();
+}else showLoginF()}else showLoginF()}catch{showLoginF()}})();
 </script>
 </body>
 </html>
